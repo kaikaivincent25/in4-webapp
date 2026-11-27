@@ -1,0 +1,2 @@
+.save-button{margin-top:16px;padding:8px 12px;border:1px solid #d5ddd4;border-radius:4px;background:#f6faf5;color:#153f35;font-size:12px;font-weight:700;cursor:pointer}.save-button:hover{border-color:#c65a35;color:#c65a35}.save-button:disabled{opacity:.6;cursor:wait}.dashboard-section{margin-top:64px}.dashboard-section .card-grid{grid-template-columns:repeat(3,1fr)}
+@media(max-width:760px){.dashboard-section .card-grid{grid-template-columns:1fr}}
