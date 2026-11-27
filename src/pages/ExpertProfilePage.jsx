@@ -6,8 +6,8 @@ import { useAuth } from '../context/auth-context'
 
 export default function ExpertProfilePage() {
   const { slug } = useParams(); const { user } = useAuth(); const [expert, setExpert] = useState(null); const [comments, setComments] = useState([]); const [eligibility, setEligibility] = useState(null); const [content, setContent] = useState(''); const [relationship, setRelationship] = useState(''); const [vouchNote, setVouchNote] = useState(''); const [error, setError] = useState(''); const [message, setMessage] = useState('')
-  useEffect(() => { expertAPI.get(slug).then(setExpert).catch((e) => setError(getApiError(e))); communityAPI.listExpertComments(slug).then((data) => setComments(data.results || [])).catch(() => {}) }, [slug])
-  useEffect(() => { if (user) communityAPI.expertCommentEligibility(slug).then(setEligibility).catch(() => {}) }, [slug, user])
+  useEffect(() => { expertAPI.get(slug).then(setExpert).catch((e) => setError(getApiError(e))); communityAPI.listExpertComments(slug).then((data) => setComments(data.results || [])).catch((err) => setError(getApiError(err))) }, [slug])
+  useEffect(() => { if (user) communityAPI.expertCommentEligibility(slug).then(setEligibility).catch((err) => setError(getApiError(err))) }, [slug, user])
   const comment = async (event) => { event.preventDefault(); if (!content.trim()) return; try { const item = await communityAPI.addExpertComment(slug, content); setComments((current) => [item, ...current]); setContent(''); setEligibility({ ...eligibility, can_comment: false, already_commented: true }) } catch (err) { setError(getApiError(err)) } }
   const vouch = async (event) => { event.preventDefault(); try { const result = await expertAPI.vouch(expert.id, relationship, vouchNote); setMessage(result.message); setRelationship(''); setVouchNote('') } catch (err) { setError(getApiError(err)) } }
   if (error && !expert) return <section className="page-section"><p className="error-message">{error}</p></section>

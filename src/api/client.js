@@ -24,7 +24,10 @@ api.interceptors.response.use((response) => response, async (error) => {
       sessionStorage.setItem(ACCESS_KEY, response.data.access)
       original.headers.Authorization = `Bearer ${response.data.access}`
       return api(original)
-    } catch { clearAuthTokens() }
+    } catch {
+      clearAuthTokens()
+      window.dispatchEvent(new CustomEvent('in4:auth-expired'))
+    }
   }
   return Promise.reject(error)
 })
@@ -32,9 +35,23 @@ api.interceptors.response.use((response) => response, async (error) => {
 export const storeAuthTokens = (access, refresh) => { sessionStorage.setItem(ACCESS_KEY, access); sessionStorage.setItem(REFRESH_KEY, refresh) }
 export const clearAuthTokens = () => { sessionStorage.removeItem(ACCESS_KEY); sessionStorage.removeItem(REFRESH_KEY) }
 export const getApiError = (error) => {
-  const detail = error.response?.data?.message || error.response?.data?.detail
-  if (typeof detail === 'string') return detail
-  if (detail && typeof detail === 'object') return Object.values(detail).flat().join(' ')
+  if (!error) return 'Something went wrong. Please try again.'
+  if (!error.response) {
+    if (error.code === 'ECONNABORTED' || error.message?.toLowerCase().includes('timeout')) return 'The request took too long. Please try again.'
+    if (error.request) return 'We could not reach IN4. Check your connection and try again.'
+    return error.message || 'Something went wrong. Please try again.'
+  }
+  const data = error.response.data || {}
+  const detail = data.message || data.detail
+  if (typeof detail === 'string' && detail.trim()) return detail
+  if (detail && typeof detail === 'object') return Object.values(detail).flat().filter(Boolean).join(' ')
+  if (data.errors && typeof data.errors === 'object') {
+    const messages = Object.entries(data.errors).flatMap(([field, values]) => (Array.isArray(values) ? values : [values]).map((value) => `${field === 'request' ? '' : `${field}: `}${value}`.trim()))
+    if (messages.length) return messages.join(' ')
+  }
+  if (error.response.status === 401) return 'Your session has expired. Please sign in again.'
+  if (error.response.status === 403) return 'You do not have permission to perform this action.'
+  if (error.response.status === 404) return 'The requested information could not be found.'
   return 'Something went wrong. Please try again.'
 }
 
