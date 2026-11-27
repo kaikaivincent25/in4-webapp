@@ -18,10 +18,12 @@ configures Vite with:
 - Output directory: `dist`
 - SPA fallback: all routes are rewritten to `index.html`
 
-Add the `VITE_API_URL` environment variable in Vercel with the public URL of
-the deployed backend, for example `https://in4-backend.onrender.com`. Because
-Vite embeds this value at build time, trigger a new deployment after changing
-it.
+The included Vercel configuration proxies `/api/*` to
+`https://in4-backend.onrender.com/api/*`, which avoids browser CORS errors. Do
+not set `VITE_API_URL` in Vercel unless you intentionally want the browser to
+call the backend directly; if it is set, remove it and redeploy so the proxy
+is used. For a different backend URL, update the API destination in
+`vercel.json`.
 
 The frontend sends requests to `${VITE_API_URL}/api`.
 

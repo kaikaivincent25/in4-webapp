@@ -1,6 +1,8 @@
 import axios from 'axios'
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000'
+// In production on Vercel, use the same-origin /api proxy from vercel.json.
+// Local development still defaults to the FastAPI server on port 8000.
+const API_BASE_URL = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:8000' : '')
 const ACCESS_KEY = 'in4_access_token'
 const REFRESH_KEY = 'in4_refresh_token'
 
