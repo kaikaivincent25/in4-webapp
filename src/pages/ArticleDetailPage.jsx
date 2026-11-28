@@ -16,6 +16,12 @@ export default function ArticleDetailPage() {
   useEffect(() => { articleAPI.get(slug).then((data) => { setArticle(data); if (user) { engagementAPI.recordRead(data.id).catch(() => {}); engagementAPI.isSaved(data.id).then((status) => setSaved(status.is_saved)).catch(() => {}) } }).catch((e) => setError(getApiError(e))) }, [slug, user])
   const toggleSave = async () => { if (!user) return navigate('/login'); setSaving(true); setError(''); try { if (saved) await engagementAPI.unsave(article.id); else await engagementAPI.save(article.id); setSaved(!saved) } catch (err) { setError(getApiError(err)) } finally { setSaving(false) } }
   const startConversation = async () => { if (!user) return navigate('/login'); setStarting(true); try { const conversation = await communityAPI.startConversation(article.id); navigate(`/messages?conversation=${conversation.id}`) } catch (err) { setError(getApiError(err)) } finally { setStarting(false) } }
+  const startEditDraft = async () => {
+    try {
+      const data = await articleAPI.createEditDraft(article.id)
+      navigate('/studio', { state: { openDraftId: data.draft.id } })
+    } catch (err) { setError(getApiError(err)) }
+  }
   const shareArticle = async () => { try { if (navigator.clipboard) await navigator.clipboard.writeText(window.location.href); else throw new Error('Clipboard unavailable'); setShareMessage('Link copied') } catch { setShareMessage('Copy unavailable — use your browser share menu') } window.setTimeout(() => setShareMessage(''), 2400) }
   if (error) return <section className="page-section"><ErrorState message={error} onRetry={() => { setError(''); articleAPI.get(slug).then(setArticle).catch((err) => setError(getApiError(err))) }} /></section>
   if (!article) return <section className="page-section"><LoadingState label="Opening this article" /></section>
@@ -31,7 +37,7 @@ export default function ArticleDetailPage() {
       {article.featured_image && <figure className="social-post-media"><img src={article.featured_image} alt={article.title} /><figcaption>{article.category_name} · Shared with the IN4 community</figcaption></figure>}
       <div className="social-post-stats"><span><CalendarDays size={14} /> {formatDate(publishedDate)}</span><span><Eye size={14} /> {article.view_count || 0} views</span><span><Heart size={14} /> {article.save_count || 0} saves</span><span><span className="stat-divider" /> {article.reading_time} min read</span></div>
       <div className="social-post-body" aria-label="Article content">{paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>
-      <div className="social-post-actions"><button className={saved ? 'social-action active' : 'social-action'} onClick={toggleSave} disabled={saving}><Bookmark size={18} fill={saved ? 'currentColor' : 'none'} />{saving ? 'Saving…' : saved ? 'Saved' : 'Save'}</button>{user && article.author_verified && <button className="social-action" onClick={startConversation} disabled={starting}><MessageCircle size={18} />{starting ? 'Opening…' : 'Ask expert'}</button>}<button className="social-action" onClick={shareArticle}><Share2 size={18} />Share</button><span className="social-action-spacer" /><Link to="/articles" className="social-next-link">More to explore <ArrowUpRight size={15} /></Link></div>
+      <div className="social-post-actions"><button className={saved ? 'social-action active' : 'social-action'} onClick={toggleSave} disabled={saving}><Bookmark size={18} fill={saved ? 'currentColor' : 'none'} />{saving ? 'Saving…' : saved ? 'Saved' : 'Save'}</button>{user && article.author_verified && <button className="social-action" onClick={startConversation} disabled={starting}><MessageCircle size={18} />{starting ? 'Opening…' : 'Ask expert'}</button>}{article.is_author && <button className="social-action" onClick={startEditDraft}>Edit article</button>}<button className="social-action" onClick={shareArticle}><Share2 size={18} />Share</button><span className="social-action-spacer" /><Link to="/articles" className="social-next-link">More to explore <ArrowUpRight size={15} /></Link></div>
       {error && <p className="error-message social-error">{error}</p>}
       <ArticleComments articleId={article.id} />
     </div>
