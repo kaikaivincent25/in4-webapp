@@ -29,11 +29,18 @@ api.interceptors.response.use((response) => response, async (error) => {
       window.dispatchEvent(new CustomEvent('in4:auth-expired'))
     }
   }
+  if (typeof window !== 'undefined' && error.response?.status !== 401) {
+    const data = error.response?.data || {}
+    const detail = data.message || data.detail
+    const message = typeof detail === 'string' && detail.trim() ? detail : `Request failed (${error.response?.status || 'network error'}). Please try again.`
+    emitAlert(message)
+  }
   return Promise.reject(error)
 })
 
 export const storeAuthTokens = (access, refresh) => { sessionStorage.setItem(ACCESS_KEY, access); sessionStorage.setItem(REFRESH_KEY, refresh) }
 export const clearAuthTokens = () => { sessionStorage.removeItem(ACCESS_KEY); sessionStorage.removeItem(REFRESH_KEY) }
+export const emitAlert = (message, type = 'error') => { window.dispatchEvent(new CustomEvent('in4:alert', { detail: { message, type } })) }
 export const getApiError = (error) => {
   if (!error) return 'Something went wrong. Please try again.'
   if (!error.response) {
@@ -59,7 +66,7 @@ export const authAPI = {
   login: async (email, password) => (await api.post('/auth/login/', { email, password })).data,
   register: async ({ email, password, passwordConfirm, firstName, lastName }) => (await api.post('/auth/register/', { email, password, password_confirm: passwordConfirm, first_name: firstName, last_name: lastName })).data,
   profile: async () => (await api.get('/auth/profile/')).data,
-  updateProfile: async ({ firstName, lastName }) => (await api.put('/auth/profile/', { first_name: firstName, last_name: lastName })).data,
+  updateProfile: async ({ firstName, lastName }) => (await api.put('/auth/profile/', { first_name: firstName?.trim() || null, last_name: lastName?.trim() || null })).data,
   changePassword: async ({ oldPassword, newPassword, newPasswordConfirm }) => (await api.post('/auth/change-password/', { old_password: oldPassword, new_password: newPassword, new_password_confirm: newPasswordConfirm })).data,
   logout: async () => { try { await api.post('/auth/logout/') } finally { clearAuthTokens() } },
 }
@@ -95,7 +102,7 @@ export const communityAPI = { listExpertComments: async (slug, params = {}) => (
 export const engagementAPI = { save: async (articleId) => (await api.post('/engagements/saved/save/', { article_id: articleId })).data, unsave: async (articleId) => (await api.post('/engagements/saved/unsave/', { article_id: articleId })).data, saved: async () => (await api.get('/engagements/saved/')).data, savedCount: async () => (await api.get('/engagements/saved/count/')).data, isSaved: async (articleId) => (await api.get('/engagements/saved/check/', { params: { article_id: articleId } })).data, history: async () => (await api.get('/engagements/history/')).data, recordRead: async (articleId) => (await api.post('/engagements/history/record/', { article_id: articleId })).data, stats: async (params = {}) => (await api.get('/engagements/stats/', { params })).data, articleStats: async (articleId) => (await api.get(`/engagements/stats/${articleId}/`)).data }
 
 export const mediaAPI = {
-  uploadProfileImage: async (file) => { const form = new FormData(); form.append('file', file); return (await api.post('/media/profile-image/', form)).data },
+  uploadProfileImage: async (file) => { const form = new FormData(); form.append('file', file, file.name); return (await api.post('/media/profile-image/', form, { headers: { 'Content-Type': 'multipart/form-data' } })).data },
   removeProfileImage: async () => (await api.delete('/media/profile-image/')).data,
   uploadArticleImage: async (file) => { const form = new FormData(); form.append('file', file); return (await api.post('/media/article-image/', form)).data },
 }

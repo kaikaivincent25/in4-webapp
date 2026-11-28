@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowUpRight, BookOpen, Check, Clock3, Compass, LockKeyhole, ShieldCheck, Sparkles, UserRound } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { authAPI, engagementAPI, getApiError, mediaAPI } from '../api/client'
+import { authAPI, emitAlert, engagementAPI, getApiError, mediaAPI } from '../api/client'
 import ArticleCard from '../components/ArticleCard'
 import { LoadingState } from '../components/AsyncState'
 import { useAuth } from '../context/auth-context'
@@ -13,10 +13,10 @@ export default function DashboardPage() {
   const [saved, setSaved] = useState([]); const [history, setHistory] = useState([]); const [stats, setStats] = useState(null)
   const [profile, setProfile] = useState({ firstName: '', lastName: '' }); const [passwords, setPasswords] = useState({ oldPassword: '', newPassword: '', newPasswordConfirm: '' }); const [showPasswordForm, setShowPasswordForm] = useState(false)
   const [error, setError] = useState(''); const [message, setMessage] = useState(''); const [busy, setBusy] = useState(false)
-  useEffect(() => { if (!user) return; Promise.all([engagementAPI.saved(), engagementAPI.history(), engagementAPI.savedCount()]).then(([savedData, historyData, savedCount]) => { setSaved(savedData.results || []); setHistory(historyData.results || []); setStats(savedCount) }).catch((err) => setError(getApiError(err))) }, [user])
-  const updateProfile = async (event) => { event.preventDefault(); setBusy(true); setError(''); try { await authAPI.updateProfile(profile); setMessage('Your profile has been updated.'); } catch (err) { setError(getApiError(err)) } finally { setBusy(false) } }
+  useEffect(() => { if (!user) return; setProfile({ firstName: user.first_name || '', lastName: user.last_name || '' }); Promise.all([engagementAPI.saved(), engagementAPI.history(), engagementAPI.savedCount()]).then(([savedData, historyData, savedCount]) => { setSaved(savedData.results || []); setHistory(historyData.results || []); setStats(savedCount) }).catch((err) => setError(getApiError(err))) }, [user])
+  const updateProfile = async (event) => { event.preventDefault(); setBusy(true); setError(''); try { await authAPI.updateProfile({ firstName: profile.firstName.trim() || null, lastName: profile.lastName.trim() || null }); setMessage('Your profile has been updated.'); emitAlert('Your profile has been updated.', 'success') } catch (err) { setError(getApiError(err)) } finally { setBusy(false) } }
   const changePassword = async (event) => { event.preventDefault(); setBusy(true); setError(''); try { await authAPI.changePassword(passwords); setPasswords({ oldPassword: '', newPassword: '', newPasswordConfirm: '' }); setShowPasswordForm(false); setMessage('Your password has been changed successfully.'); } catch (err) { setError(getApiError(err)) } finally { setBusy(false) } }
-  const uploadProfileImage = async (event) => { const file = event.target.files?.[0]; if (!file) return; const validationError = validateFiles([file], ['image/jpeg', 'image/png', 'image/webp']); if (validationError) { setError(validationError); event.target.value = ''; return } setBusy(true); setError(''); try { await mediaAPI.uploadProfileImage(file); setMessage('Your profile image has been updated.'); } catch (err) { setError(getApiError(err)) } finally { setBusy(false) } }
+  const uploadProfileImage = async (event) => { const file = event.target.files?.[0]; if (!file) return; const validationError = validateFiles([file], ['image/jpeg', 'image/png', 'image/webp']); if (validationError) { setError(validationError); emitAlert(validationError); event.target.value = ''; return } setBusy(true); setError(''); try { await mediaAPI.uploadProfileImage(file); setMessage('Your profile image has been updated.'); emitAlert('Your profile image has been updated.', 'success') } catch (err) { setError(getApiError(err)) } finally { setBusy(false) } }
   if (loading) return <section className="page-section"><LoadingState label="Preparing your dashboard" /></section>
   if (!user) return <section className="page-section welcome-panel"><span className="eyebrow">Your personal space</span><h1>Your IN4 dashboard</h1><p>Log in to save articles, track your reading, and connect with trusted experts.</p><Link to="/login" className="button">Log in to continue</Link></section>
   const savedCount = stats?.saved_count ?? saved.length

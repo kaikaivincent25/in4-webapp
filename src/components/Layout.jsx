@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { BookOpen, ClipboardCheck, Compass, HelpCircle, Home, LayoutDashboard, LogOut, Menu, MessageCircle, PanelLeftClose, PanelLeftOpen, PenLine, Sparkles, UsersRound, X } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { AlertCircle, BookOpen, CheckCircle2, ClipboardCheck, Compass, HelpCircle, Home, LayoutDashboard, LogOut, Menu, MessageCircle, PanelLeftClose, PanelLeftOpen, PenLine, Sparkles, UsersRound, X } from 'lucide-react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
 import { useAuth } from '../context/auth-context'
 
@@ -13,8 +13,14 @@ function TopLink({ to, icon: Icon, children, end }) {
 
 export default function Layout() {
   const { user, logout } = useAuth(); const [sidebarOpen, setSidebarOpen] = useState(false); const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
+  const [alert, setAlert] = useState(null)
+  useEffect(() => {
+    const handleAlert = (event) => { setAlert(event.detail); window.clearTimeout(window.__in4AlertTimer); window.__in4AlertTimer = window.setTimeout(() => setAlert(null), 6500) }
+    window.addEventListener('in4:alert', handleAlert)
+    return () => { window.removeEventListener('in4:alert', handleAlert); window.clearTimeout(window.__in4AlertTimer) }
+  }, [])
   const closeSidebar = () => setSidebarOpen(false)
-  return <div className={`site-shell${sidebarCollapsed ? ' sidebar-collapsed' : ''}`}><div className="app-frame">
+  return <div className={`site-shell${sidebarCollapsed ? ' sidebar-collapsed' : ''}`}>{alert && <div className={`global-alert ${alert.type === 'success' ? 'global-alert-success' : 'global-alert-error'}`} role="alert" aria-live="assertive"><span className="global-alert-icon">{alert.type === 'success' ? <CheckCircle2 size={20} /> : <AlertCircle size={20} />}</span><span>{alert.message}</span><button type="button" onClick={() => setAlert(null)} aria-label="Dismiss alert"><X size={17} /></button></div>}<div className="app-frame">
     <a className="skip-link" href="#main-content">Skip to content</a>
     <aside id="primary-sidebar" className={`app-sidebar${sidebarOpen ? ' open' : ''}`}>
       <div className="sidebar-brand-row"><Link to="/" className="brand" onClick={closeSidebar}><span className="brand-mark">i</span><span className="brand-word">IN4</span></Link><button className="sidebar-close" type="button" onClick={closeSidebar} aria-label="Close navigation"><X size={19} /></button></div>
