@@ -259,3 +259,59 @@
   .footer-column:last-child{grid-column:2}
   .footer-bottom{font-size:9px}
 }
+
+/* Mobile app polish */
+.site-shell,.app-frame,.app-content{min-height:100vh;min-height:100dvh}
+.app-content>main{scroll-margin-top:96px}
+.button,.sidebar-link,.top-nav-link,.mobile-menu,.sidebar-toggle,.profile-chip{
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+@media(max-width:780px){
+  html{scroll-padding-top:108px}
+  .site-header{
+    top:0;
+    padding-top:max(7px,env(safe-area-inset-top));
+    padding-right:max(12px,env(safe-area-inset-right));
+    padding-left:max(12px,env(safe-area-inset-left));
+  }
+  .app-sidebar{
+    height:100vh;
+    height:100dvh;
+    padding-top:max(20px,env(safe-area-inset-top));
+    padding-bottom:max(14px,env(safe-area-inset-bottom));
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+  }
+  .mobile-menu{width:42px;height:42px}
+  .top-nav-link{min-height:42px}
+  .header-actions .button,.profile-chip{min-height:42px}
+  .page-section,.section{
+    padding-right:max(20px,env(safe-area-inset-right));
+    padding-left:max(20px,env(safe-area-inset-left));
+  }
+  .site-footer{padding-bottom:env(safe-area-inset-bottom)!important}
+  .app-content>main input:not([type="checkbox"]):not([type="radio"]),
+  .app-content>main textarea,.app-content>main select{font-size:16px}
+  .premium-messages-list,.conversation-list,.premium-editor .editor-body{
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior:contain;
+  }
+}
+@media(max-width:480px){
+  .site-header{
+    padding-right:max(10px,env(safe-area-inset-right));
+    padding-left:max(10px,env(safe-area-inset-left));
+  }
+  .top-nav-link{min-height:44px}
+  .mobile-menu,.header-actions .button,.profile-chip{min-height:44px}
+  .mobile-menu{width:44px}
+}
+@media(hover:none){
+  .card:hover,.button:hover,.sidebar-link:hover{transform:none}
+  .card:hover{box-shadow:0 10px 28px rgba(30,94,137,.045)}
+  .card:active,.button:active,.sidebar-link:active,.top-nav-link:active{
+    transform:scale(.985);
+    transition-duration:90ms;
+  }
+}
