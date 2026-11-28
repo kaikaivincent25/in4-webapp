@@ -111,6 +111,51 @@ button,a,input,textarea,select{outline-offset:3px}
 @media(max-width:760px){.footer-main{padding-top:35px;padding-bottom:30px}.footer-brand{max-width:none}.footer-brand .footer-logo{font-size:30px}.footer-bar-brand>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.footer-toggle{flex:none}}
 .sidebar-toggle{display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid rgba(169,198,220,.65);border-radius:12px;background:linear-gradient(145deg,#fff,#f0f8fb);color:#49758a;box-shadow:0 5px 14px rgba(30,94,137,.08);transition:transform .2s,box-shadow .2s,color .2s,border-color .2s}.sidebar-toggle:hover{border-color:#77bed7;background:#fff;color:var(--blue);box-shadow:0 8px 18px rgba(30,94,137,.14);transform:translateY(-1px)}.sidebar-toggle:active{transform:translateY(0)}.footer-content{max-height:none;opacity:1;overflow:visible;transition:none}.footer-collapsed .footer-content{max-height:none;opacity:1}.footer-toggle{display:none}
 @media(max-width:780px){.sidebar-toggle{display:none}}
+
+/* Mobile layout safeguards
+   Keep the header controls usable on phones instead of allowing them to
+   compete for a single row. Samsung A15 is 360px wide in its narrowest
+   common viewport, so the navigation gets its own full-width row there. */
+@media(max-width:780px){
+  html,body,#root{max-width:100%;overflow-x:hidden}
+  .app-frame,.app-content,.app-content>main{min-width:0}
+  .site-header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:9px;min-height:68px;padding:10px max(16px,env(safe-area-inset-right)) 9px max(16px,env(safe-area-inset-left))}
+  .header-left{display:flex;align-items:center;min-width:0;gap:9px}
+  .mobile-menu{flex:none}
+  .mobile-brand{min-width:0;white-space:nowrap}
+  .header-actions{min-width:0;margin-left:0}
+  .header-actions .button{white-space:nowrap}
+  .top-nav{grid-column:1/-1;grid-row:2;display:flex;width:100%;min-width:0;justify-content:stretch;overflow-x:visible}
+  .top-nav-link{display:flex;flex:1 1 0;align-items:center;justify-content:center;gap:6px;min-width:0;padding:9px 7px}
+  .top-nav-link span{overflow:hidden;text-overflow:ellipsis}
+  .page-section,.section{width:100%;min-width:0}
+  .page-intro h1,.article-detail h1,.profile-hero h1,.auth-story-copy h1{overflow-wrap:anywhere}
+  .hero-actions,.article-actions,.editor-actions{flex-wrap:wrap}
+  .hero-actions .button,.article-actions .button{flex:1 1 150px}
+  .search-bar{width:100%;min-width:0}
+  .search-bar input{min-width:0}
+  .card,.application-form,.application-step,.review-detail,.review-list,.draft-list,.editor{min-width:0;max-width:100%}
+  img,svg{max-width:100%}
+  .site-footer,.footer-content,.footer-main{min-width:0}
+}
+
+@media(max-width:420px){
+  .site-header{padding-right:12px;padding-left:12px}
+  .mobile-brand{font-size:19px}
+  .mobile-brand .brand-mark{width:24px;height:24px;margin-right:4px}
+  .header-actions .button{padding:9px 10px;font-size:11px}
+  .top-nav-link{font-size:11px}
+  .top-nav-link svg{width:15px;height:15px}
+  .hero-section{padding:48px 18px}
+  .section,.page-section{padding:40px 18px}
+  .page-intro h1,.article-detail h1{font-size:clamp(36px,11vw,44px)}
+  .hero-copy h1{font-size:clamp(38px,11vw,47px)}
+  .auth-page{padding-right:12px;padding-left:12px}
+  .auth-form-card{padding:24px 18px}
+  .footer-main{grid-template-columns:1fr;gap:24px}
+  .footer-brand,.footer-column:last-child{grid-column:auto}
+  .footer-bar{padding-right:16px;padding-left:16px}
+}
 .premium-hero{min-height:580px;grid-template-columns:1.18fr .82fr;padding-top:92px;padding-bottom:92px;background:radial-gradient(circle at 8% 15%,rgba(255,255,255,.9),transparent 28%),radial-gradient(circle at 88% 10%,rgba(106,207,229,.25),transparent 25%),linear-gradient(135deg,#eef9fb 0%,#d8eef4 100%)}.hero-kicker{display:flex;align-items:center;gap:9px;margin-bottom:22px;color:#3c8296;font-size:11px;font-weight:850;letter-spacing:1.3px;text-transform:uppercase}.hero-kicker-mark{display:grid;place-items:center;width:25px;height:25px;border:1px solid #a5d7e2;border-radius:9px;background:rgba(255,255,255,.65);color:#e18c65}.hero-kicker-line{width:42px;height:1px;background:#b4dbe3}.premium-hero .hero-copy h1{max-width:700px;margin-bottom:23px;font-size:clamp(52px,6.2vw,84px);letter-spacing:-4px}.premium-hero .hero-copy p{max-width:560px;font-size:20px}.premium-hero .hero-actions .button{gap:8px}.hero-proof{display:flex;align-items:center;gap:11px;margin-top:28px;color:#75929d;font-size:11px;font-weight:700}.hero-proof span:first-child{display:flex;align-items:center;gap:6px;color:#397f91}.hero-panel{padding:42px 38px 30px;border-radius:30px;background:linear-gradient(160deg,#124f70,#092b49 75%);box-shadow:0 28px 60px rgba(12,73,122,.25)}.hero-panel:before{position:absolute;top:22px;right:23px;width:8px;height:8px;border:1px solid #91d5df;border-radius:50%;content:"";box-shadow:0 0 0 6px rgba(145,213,223,.12)}.hero-panel strong{max-width:270px;font-family:Georgia,"Times New Roman",serif;font-size:42px;letter-spacing:-2px}.hero-panel-stat{display:flex;align-items:center;gap:12px;margin-top:28px;padding-top:17px;border-top:1px solid rgba(185,216,238,.2);color:#a9d7e5;font-size:11px}.hero-panel-stat span:first-child{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.1);color:#fff;font-weight:850}.hero-panel-stat span:last-child{color:#c1dce7}.hero-section:after{opacity:.6}
 @media(max-width:760px){.premium-hero{padding-top:58px;padding-bottom:58px}.premium-hero .hero-copy h1{font-size:47px;letter-spacing:-2.6px}.premium-hero .hero-copy p{font-size:17px}.hero-proof{flex-wrap:wrap;gap:8px;margin-top:22px}.hero-panel{padding:32px 26px 24px;border-radius:24px}.hero-panel strong{font-size:36px}}
 .verified-badge{display:inline-flex;align-items:center;gap:4px;width:max-content;color:#1677c8;font-size:11px;font-weight:800;line-height:1.2}.verified-badge svg{color:#168ce0;filter:drop-shadow(0 2px 4px rgba(22,140,224,.2))}.article-card .verified-badge{font-size:10px}.expert-card .verified-badge{margin-bottom:5px;font-size:10px;letter-spacing:.4px;text-transform:uppercase}.profile-hero .eyebrow{display:flex;align-items:center;gap:5px}.profile-hero .eyebrow:before{display:grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#168ce0;color:#fff;font-size:10px;font-weight:900;content:"✓"}
