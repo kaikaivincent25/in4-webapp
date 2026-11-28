@@ -183,3 +183,79 @@
   .app-content>main .auth-page .auth-form-card .form-row{flex-direction:column}
   .app-content>main .article-detail.social-article{padding-right:12px!important;padding-left:12px!important}
 }
+
+/* Compact application chrome */
+.app-sidebar{flex-basis:218px;width:218px;padding:18px 12px 14px}
+.sidebar-collapsed .app-sidebar{flex-basis:68px;width:68px;padding-right:8px;padding-left:8px}
+.sidebar-brand-row{padding:0 7px 16px}
+.sidebar-brand-row .brand{font-size:21px}
+.sidebar-intro{min-height:34px;margin:0 3px 15px;padding:7px 9px;border-radius:9px;font-size:10px}
+.sidebar-intro:after{display:none}
+.sidebar-nav{gap:12px}
+.nav-group{gap:3px}
+.nav-label{padding:2px 9px 5px;font-size:9px;letter-spacing:1.1px}
+.nav-label-spaced{margin-top:14px}
+.sidebar-link{min-height:36px;gap:10px;padding:8px 9px;border-radius:8px;font-size:12px}
+.sidebar-link svg{width:16px;height:16px}
+.sidebar-bottom{gap:4px;padding-top:11px}
+.sidebar-help,.sidebar-logout,.sidebar-login{min-height:35px;gap:10px;padding:8px 9px;border-radius:8px;font-size:12px}
+.site-header{min-height:56px;gap:11px;padding-right:22px;padding-left:22px}
+.header-left{gap:8px}
+.sidebar-toggle{width:31px;height:31px;border-radius:9px}
+.top-nav{gap:2px;padding:3px;border-radius:10px}
+.top-nav-link{min-height:30px;gap:6px;padding:7px 10px;border-radius:7px;font-size:11px}
+.top-nav-link svg{width:14px;height:14px}
+.header-context{font-size:10px}
+.header-actions .button{min-height:36px;padding:8px 13px;font-size:12px}
+.profile-chip{gap:6px;padding:4px 7px 4px 4px;border-radius:10px}
+.profile-chip>span{width:27px;height:27px;border-radius:8px}
+.site-footer{padding:0!important}
+.footer-content{max-height:none;overflow:visible}
+.footer-main{grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:26px;padding:24px 0 19px}
+.footer-brand{max-width:290px}
+.footer-brand .footer-logo{margin-bottom:7px;font-size:27px}
+.footer-brand p{font-size:12px;line-height:1.55}
+.footer-note{gap:6px;margin-top:10px;font-size:10px}
+.footer-column{gap:8px}
+.footer-column strong{margin-bottom:1px;font-size:12px}
+.footer-column strong:after{margin-top:6px}
+.footer-column a,.footer-column p,.footer-column span{font-size:11px;line-height:1.5}
+.footer-column p{max-width:220px}
+.footer-bottom{align-items:center;padding-top:11px;font-size:10px}
+@media(max-width:1100px){
+  .app-sidebar{flex-basis:204px;width:204px}
+  .sidebar-collapsed .app-sidebar{flex-basis:68px;width:68px}
+  .site-header{gap:8px;padding-right:16px;padding-left:16px}
+  .top-nav{margin-left:0}
+  .top-nav-link{padding-right:8px;padding-left:8px}
+  .footer-main{gap:20px}
+}
+@media(max-width:780px){
+  .app-sidebar{width:270px;max-width:84vw;padding:20px 14px 14px}
+  .sidebar-collapsed .app-sidebar{flex-basis:270px;width:270px;padding:20px 14px 14px}
+  .sidebar-brand-row{padding:0 8px 15px}
+  .sidebar-intro{margin:0 4px 13px}
+  .site-header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:5px;min-height:0;padding:7px 12px 6px}
+  .header-left{gap:7px}
+  .mobile-menu{width:32px;height:32px;border-radius:8px}
+  .mobile-brand{font-size:19px}
+  .mobile-brand .brand-mark{width:24px;height:24px;border-radius:7px}
+  .header-actions .button{min-height:33px;padding:7px 10px;font-size:11px}
+  .top-nav{grid-column:1/-1;grid-row:2;gap:3px;margin:0;padding:3px;border:0;border-top:1px solid #e8ede8;border-radius:0;background:transparent;box-shadow:none}
+  .top-nav-link{display:flex;flex:1 1 0;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:31px;padding:5px 7px;font-size:10px}
+  .top-nav-link svg{display:block;width:13px;height:13px}
+  .top-nav-link.active{background:#eaf3ee}
+  .top-nav-link.active:after{right:28%;bottom:1px;left:28%}
+  .footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 24px;padding:22px 0 18px}
+  .footer-brand{grid-column:1;max-width:none}
+  .footer-column:last-child{grid-column:2}
+  .footer-column p{max-width:360px}
+  .footer-bottom{align-items:flex-start;flex-direction:column;gap:5px;padding-top:10px}
+}
+@media(max-width:480px){
+  .site-header{padding-right:10px;padding-left:10px}
+  .top-nav-link{gap:4px;padding-right:4px;padding-left:4px;font-size:10px}
+  .footer-main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding-top:20px}
+  .footer-column:last-child{grid-column:2}
+  .footer-bottom{font-size:9px}
+}
