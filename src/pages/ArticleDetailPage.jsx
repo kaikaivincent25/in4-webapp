@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowLeft, Bookmark, Clock3, MessageCircle, Share2, Sparkles } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, BadgeCheck, Bookmark, CalendarDays, Eye, Heart, MessageCircle, MoreHorizontal, Share2 } from 'lucide-react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { articleAPI, communityAPI, engagementAPI, getApiError } from '../api/client'
 import ArticleComments from '../components/ArticleComments'
@@ -7,6 +7,9 @@ import { useAuth } from '../context/auth-context'
 import { ErrorState, LoadingState } from '../components/AsyncState'
 import VerifiedBadge from '../components/VerifiedBadge'
 import '../styles/community.css'
+import '../styles/article-detail.css'
+
+const formatDate = (value) => value ? new Date(value).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : 'Recently'
 
 export default function ArticleDetailPage() {
   const { slug } = useParams(); const navigate = useNavigate(); const { user } = useAuth(); const [article, setArticle] = useState(null); const [saved, setSaved] = useState(false); const [saving, setSaving] = useState(false); const [starting, setStarting] = useState(false); const [error, setError] = useState(''); const [shareMessage, setShareMessage] = useState('')
@@ -16,13 +19,21 @@ export default function ArticleDetailPage() {
   const shareArticle = async () => { try { if (navigator.clipboard) await navigator.clipboard.writeText(window.location.href); else throw new Error('Clipboard unavailable'); setShareMessage('Link copied') } catch { setShareMessage('Copy unavailable — use your browser share menu') } window.setTimeout(() => setShareMessage(''), 2400) }
   if (error) return <section className="page-section"><ErrorState message={error} onRetry={() => { setError(''); articleAPI.get(slug).then(setArticle).catch((err) => setError(getApiError(err))) }} /></section>
   if (!article) return <section className="page-section"><LoadingState label="Opening this article" /></section>
-  const paragraphs = article.body.split(/\n+/).filter(Boolean)
-  return <article className="article-detail article-story page-section">
-    <div className="story-topbar"><Link to="/articles" className="story-back"><ArrowLeft size={16} /> Back to explore</Link><span className="story-brand"><Sparkles size={14} /> IN4 editorial</span><span className="share-feedback" aria-live="polite">{shareMessage}</span><button type="button" className="story-share" onClick={shareArticle} aria-label="Copy article link"><Share2 size={17} /></button></div>
-    <header className="story-hero"><div className="story-kicker"><span>{article.category_name}</span><span className="story-dot" /><span><Clock3 size={14} /> {article.reading_time} min</span></div><h1>{article.title}</h1><p className="lead">{article.summary}</p><div className="story-author"><span className="story-avatar">{article.author_name?.slice(0, 1).toUpperCase()}</span><span><strong>{article.author_name}</strong>{article.author_verified ? <VerifiedBadge label="Verified expert" /> : <small>IN4 contributor</small>}</span></div></header>
-    <div className="story-progress" aria-hidden="true"><span /></div>
-    <div className="story-layout"><aside className="story-rail"><span>READ</span><div className="story-rail-line" /><span>{article.reading_time} MIN</span></aside><div className="article-body article-reading-content">{paragraphs.map((paragraph, index) => <section className={`story-beat${index === 0 ? ' story-beat-intro' : ''}`} key={index}><span className="story-beat-number">{String(index + 1).padStart(2, '0')}</span><p>{paragraph}</p></section>)}</div></div>
-    <div className="story-actions"><button className={saved ? 'story-action active' : 'story-action'} onClick={toggleSave} disabled={saving}><Bookmark size={17} fill={saved ? 'currentColor' : 'none'} />{saving ? 'Saving…' : saved ? 'Saved' : 'Save'}</button>{user && article.author_verified && <button className="story-action" onClick={startConversation} disabled={starting}><MessageCircle size={17} />{starting ? 'Opening…' : 'Ask expert'}</button>}<button className="story-action story-action-share" onClick={shareArticle}><Share2 size={17} />Share</button></div>
-    <ArticleComments articleId={article.id} />
+  const paragraphs = article.body.split(/\n+/).filter(Boolean); const author = article.author || {}; const publishedDate = article.published_at || article.created_at
+  return <article className="article-detail social-article page-section">
+    <div className="social-post-shell">
+      <div className="social-post-topbar"><Link to="/articles" className="social-back"><ArrowLeft size={16} /> Back to explore</Link><span className="social-brand">IN4 <span>•</span> COMMUNITY POST</span><span className="share-feedback" aria-live="polite">{shareMessage}</span><button type="button" className="social-icon-button" onClick={shareArticle} aria-label="Copy article link"><Share2 size={17} /></button><button type="button" className="social-icon-button" aria-label="More article options"><MoreHorizontal size={18} /></button></div>
+      <header className="social-post-header">
+        <div className="social-author-row"><div className="social-author-avatar">{author.profile_image ? <img src={author.profile_image} alt="" /> : article.author_name?.slice(0, 1).toUpperCase()}</div><div className="social-author-copy"><div className="social-author-name">{article.author_name}{article.author_verified && <BadgeCheck size={16} aria-label="Verified author" />}</div><div className="social-author-subline"><span>{article.author?.expert_profile?.profession || (article.author_verified ? 'Verified IN4 expert' : 'IN4 contributor')}</span><span>•</span><time dateTime={publishedDate}>{formatDate(publishedDate)}</time></div></div></div>
+        <div className="social-post-tags"><span className="social-category">{article.category_name}</span>{article.author_verified && <VerifiedBadge label="Verified expert" />}<span className="social-post-status">Public post</span></div>
+        <h1>{article.title}</h1><p className="social-summary">{article.summary}</p>
+      </header>
+      {article.featured_image && <figure className="social-post-media"><img src={article.featured_image} alt={article.title} /><figcaption>{article.category_name} · Shared with the IN4 community</figcaption></figure>}
+      <div className="social-post-stats"><span><CalendarDays size={14} /> {formatDate(publishedDate)}</span><span><Eye size={14} /> {article.view_count || 0} views</span><span><Heart size={14} /> {article.save_count || 0} saves</span><span><span className="stat-divider" /> {article.reading_time} min read</span></div>
+      <div className="social-post-body" aria-label="Article content">{paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>
+      <div className="social-post-actions"><button className={saved ? 'social-action active' : 'social-action'} onClick={toggleSave} disabled={saving}><Bookmark size={18} fill={saved ? 'currentColor' : 'none'} />{saving ? 'Saving…' : saved ? 'Saved' : 'Save'}</button>{user && article.author_verified && <button className="social-action" onClick={startConversation} disabled={starting}><MessageCircle size={18} />{starting ? 'Opening…' : 'Ask expert'}</button>}<button className="social-action" onClick={shareArticle}><Share2 size={18} />Share</button><span className="social-action-spacer" /><Link to="/articles" className="social-next-link">More to explore <ArrowUpRight size={15} /></Link></div>
+      {error && <p className="error-message social-error">{error}</p>}
+      <ArticleComments articleId={article.id} />
+    </div>
   </article>
 }
