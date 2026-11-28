@@ -1,0 +1,185 @@
+.app-content>main .page-section,.app-content>main .section{min-height:0}
+.app-content>main .page-section{padding-top:44px;padding-bottom:56px}
+.app-content>main .page-intro{margin-bottom:26px}
+.app-content>main .page-intro h1{font-size:clamp(36px,4vw,52px);letter-spacing:-1.6px}
+.app-content>main .page-intro p{font-size:16px;line-height:1.65}
+.app-content>main .page-section .button{min-height:42px}
+.app-content>main .premium-hero{min-height:0;grid-template-columns:minmax(0,1.15fr) minmax(290px,.85fr);gap:48px;padding:70px clamp(28px,6vw,72px);border:0;border-radius:0;background:#edf3ed}
+.app-content>main .premium-hero .hero-copy h1{max-width:620px;margin-bottom:17px;font-size:clamp(42px,5vw,62px);letter-spacing:-2px}
+.app-content>main .premium-hero .hero-copy p{max-width:530px;font-size:17px}
+.app-content>main .premium-hero .hero-actions{margin-top:24px}
+.app-content>main .premium-hero .hero-proof{margin-top:21px}
+.app-content>main .premium-hero .hero-panel{gap:12px;padding:30px;border:0;border-radius:18px;background:#173547;box-shadow:none}
+.app-content>main .premium-hero .hero-panel strong{max-width:250px;font-size:33px;letter-spacing:-1px}
+.app-content>main .premium-hero .hero-glow,.app-content>main .premium-hero:after{display:none}
+.app-content>main .section{padding-top:46px;padding-bottom:46px}
+.app-content>main .section-tinted{background:#eef3ed}
+.app-content>main .section-heading h2{font-size:clamp(24px,3vw,31px);letter-spacing:-.7px}
+.app-content>main .directory-page .page-intro h1{font-size:clamp(36px,4vw,52px)}
+.app-content>main .directory-page .card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.app-content>main .article-card{padding:22px;border-radius:16px}
+.app-content>main .article-card:before{height:2px;background:#d98563}
+.app-content>main .article-card h3{font-size:21px}
+.app-content>main .article-card .card-footer{align-items:center;margin-top:18px}
+.app-content>main .article-card .save-button{min-height:36px;border-color:#d3e2dd;border-radius:9px;background:#f4f7f2;color:#26747b}
+.app-content>main .article-card .save-button:hover{border-color:#9bbfbd;background:#eaf3ee}
+.app-content>main .dashboard-page{padding-top:28px;padding-bottom:48px;background:#f7f7f2}
+.app-content>main .dashboard-hero{min-height:0;padding:32px 38px;border-color:#dce7df;border-radius:20px;background:#eef3ed;box-shadow:none}
+.app-content>main .dashboard-hero:after{display:none}
+.app-content>main .dashboard-page .dashboard-hero h1{font-size:clamp(36px,4vw,52px)!important;letter-spacing:-1.6px}
+.app-content>main .dashboard-hero p{font-size:15px}
+.app-content>main .dashboard-hero-actions{margin-top:19px}
+.app-content>main .dashboard-orbit{width:148px;height:148px;margin-right:2%}
+.app-content>main .dashboard-overview .overview-heading{margin-top:30px}
+.app-content>main .dashboard-page .dashboard-grid{gap:14px}
+.app-content>main .dashboard-stat,.app-content>main .dashboard-cta{min-height:174px;padding:21px!important;border-radius:16px!important}
+.app-content>main .dashboard-stat strong{font-family:var(--font-display);font-size:30px!important}
+.app-content>main .dashboard-section{margin-top:48px}
+.app-content>main .dashboard-page .section-heading h2{font-size:28px!important}
+.app-content>main .settings-layout{gap:14px}
+.app-content>main .dashboard-page .application-form{padding:22px!important;border-radius:16px!important;box-shadow:none!important}
+.app-content>main .dashboard-page .security-card{padding:22px!important;border-radius:16px!important;box-shadow:none!important}
+.app-content>main .messages-page{min-height:0;padding-top:34px}
+.app-content>main .messages-heading{margin-bottom:22px}
+.app-content>main .messages-heading h1{font-size:clamp(36px,4vw,52px);letter-spacing:-1.6px}
+.app-content>main .premium-messages{grid-template-columns:minmax(260px,310px) minmax(0,1fr);min-height:540px;border-color:#dce7df;border-radius:18px;background:#fff;box-shadow:0 6px 20px rgba(27,65,75,.05)}
+.app-content>main .premium-messages .conversation-list{border-color:#e4eae6;background:#fbfcf9}
+.app-content>main .premium-messages .conversation-item{min-height:68px}
+.app-content>main .premium-messages .conversation-item.active{background:#edf4ee;box-shadow:inset 3px 0 #197e88}
+.app-content>main .thread-context{background:#f8faf7}
+.app-content>main .premium-messages-list{background:#fafbf8}
+.app-content>main .premium-messages-list .message.mine{border-color:#d0e5df;background:#edf5ef}
+.app-content>main .premium-message-form{border-color:#e4eae6}
+.app-content>main .message-gate{min-height:420px}
+.app-content>main .studio-page{padding-top:32px}
+.app-content>main .studio-hero{align-items:center;min-height:0;padding:28px 32px;border-color:#dce7df;border-radius:18px;background:#eef3ed;box-shadow:none}
+.app-content>main .studio-hero h1{font-size:clamp(36px,4vw,50px);letter-spacing:-1.5px}
+.app-content>main .studio-hero p{font-size:15px}
+.app-content>main .studio-kicker{margin-bottom:12px;color:#527f83}
+.app-content>main .studio-hero-mark{padding:17px 20px;border-color:#dce7df;border-radius:14px;background:#fff}
+.app-content>main .premium-studio .studio-layout{grid-template-columns:minmax(240px,275px) minmax(0,1fr);gap:16px;margin-top:18px}
+.app-content>main .premium-studio .premium-draft-list,.app-content>main .premium-studio .premium-editor{border-color:#dce7df;border-radius:16px;box-shadow:0 5px 18px rgba(27,65,75,.045)}
+.app-content>main .premium-studio .premium-draft-list{padding:18px;background:#fff}
+.app-content>main .premium-studio .premium-editor{background:#fff}
+.app-content>main .premium-studio .editor-toolbar,.app-content>main .premium-studio .editor-footer{background:#fafbf8}
+.app-content>main .premium-studio .editor-heading{padding-top:24px}
+.app-content>main .premium-studio .editor-progress span{background:#197e88}
+.app-content>main .premium-studio .editor-title{font-size:30px!important}
+.app-content>main .premium-studio .editor-summary{font-size:15px}
+.app-content>main .premium-studio .editor-body{min-height:320px;font-size:17px;line-height:1.75}
+.app-content>main .premium-studio .editor-footer{flex-wrap:wrap}
+.app-content>main .application-page{padding-top:36px}
+.app-content>main .application-page>h1{font-size:clamp(36px,4vw,52px)}
+.app-content>main .application-page>p{font-size:15px;line-height:1.65}
+.app-content>main .application-page .application-form{gap:13px;padding:24px;border-color:#dce7df;border-radius:16px;background:#fff;box-shadow:0 5px 18px rgba(27,65,75,.045)}
+.app-content>main .application-page .application-form h2{font-family:var(--font-display);font-size:23px}
+.app-content>main .application-page .application-form input,.app-content>main .application-page .application-form textarea{border-radius:10px}
+.app-content>main .application-page .application-step{grid-template-columns:36px minmax(0,1fr);gap:15px;padding:22px;border-color:#dce7df;border-radius:16px;background:#fff}
+.app-content>main .application-page .step-number{background:#edf4ee;color:#197e88}
+.app-content>main .staff-page{padding-top:36px}
+.app-content>main .staff-hero h1{font-size:clamp(36px,4vw,52px);letter-spacing:-1.6px}
+.app-content>main .staff-hero p{font-size:15px}
+.app-content>main .queue-stats{gap:12px;margin-top:26px}
+.app-content>main .queue-stats>div{border-color:#dce7df;border-radius:14px;background:#fff}
+.app-content>main .review-layout{grid-template-columns:minmax(260px,300px) minmax(0,1fr);gap:14px;margin-top:18px}
+.app-content>main .review-list,.app-content>main .review-detail{border-color:#dce7df;border-radius:16px;background:#fff;box-shadow:0 5px 18px rgba(27,65,75,.045)}
+.app-content>main .review-list{padding:17px}
+.app-content>main .review-detail{padding:24px}
+.app-content>main .comparison{gap:12px}
+.app-content>main .comparison-pane{border-color:#e1e8e4;border-radius:12px;background:#fafbf8}
+.app-content>main .comparison-pane.proposed{border-color:#ead9cf;background:#fffaf7}
+.app-content>main .review-body{max-height:240px}
+.app-content>main .review-actions .button{min-height:40px}
+.app-content>main .article-detail.social-article{padding-top:24px!important;padding-bottom:64px!important;background:#f4f6f1!important}
+.app-content>main .social-post-header,.app-content>main .social-post-body{background:#fff}
+.app-content>main .social-post-header{border-color:#e0e7e2}
+.app-content>main .social-post-stats,.app-content>main .social-post-actions{border-color:#e0e7e2;background:#fbfcf9}
+.app-content>main .social-post-body p{font-size:16px!important;line-height:1.8!important}
+.app-content>main .social-post-actions .social-action:hover,.app-content>main .social-post-actions .social-action.active{background:#edf4ee;color:#197e88}
+.app-content>main .social-article .comments-section{border-color:#e0e7e2;border-radius:16px;background:#fff}
+.app-content>main .expert-profile-page{padding-top:30px}
+.app-content>main .expert-profile-page .profile-hero{border-color:#dce7df;border-radius:20px;background:#eef3ed;box-shadow:none}
+.app-content>main .expert-profile-page .profile-hero .avatar-large{box-shadow:none}
+.app-content>main .expert-profile-page .expert-info-card,.app-content>main .expert-profile-page .expert-vouch-list article,.app-content>main .expert-profile-page .expert-comments{border-color:#dce7df;border-radius:16px;background:#fff;box-shadow:none}
+.app-content>main .expert-profile-page .expert-info-grid{margin-bottom:42px}
+.app-content>main .expert-profile-page .expert-vouch-list article{padding:16px}
+.app-content>main .expert-profile-page .expert-comments{margin-top:0}
+.auth-page.auth-section{min-height:calc(100vh - 68px);padding-top:48px;padding-bottom:48px}
+.auth-page .auth-layout{max-width:1040px;gap:64px}
+.auth-page .auth-story{min-height:440px}
+.auth-page .auth-story-copy h1{font-size:clamp(38px,4vw,54px);letter-spacing:-1.7px}
+.auth-page .auth-card.auth-form-card{border-color:#dce7df;border-radius:18px;box-shadow:0 10px 28px rgba(27,65,75,.07)}
+.auth-page .auth-form-heading h2{font-size:30px}
+.auth-page .auth-form-card input{border-radius:9px}
+.auth-page .auth-form-card .button{border-radius:9px}
+.auth-page .auth-quote>span{color:#d98563}
+.auth-page .auth-benefits svg{color:#197e88;background:#eaf3ee}
+.site-footer{width:100%}
+@media(max-width:980px){
+  .app-content>main .premium-hero{grid-template-columns:minmax(0,1fr) minmax(260px,.8fr);gap:28px;padding:52px 36px}
+  .app-content>main .dashboard-page .dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .app-content>main .dashboard-cta{grid-column:1/-1}
+  .app-content>main .premium-studio .studio-layout{grid-template-columns:minmax(220px,250px) minmax(0,1fr)}
+  .app-content>main .review-layout{grid-template-columns:260px minmax(0,1fr)}
+  .app-content>main .comparison{grid-template-columns:1fr}
+}
+@media(max-width:780px){
+  .app-content>main .page-section{padding-top:34px;padding-bottom:42px}
+  .app-content>main .premium-hero{display:block;padding:44px 24px}
+  .app-content>main .premium-hero .hero-copy h1{font-size:clamp(38px,9vw,48px)}
+  .app-content>main .premium-hero .hero-copy p{font-size:15px}
+  .app-content>main .premium-hero .hero-panel{margin-top:26px;padding:24px}
+  .app-content>main .premium-hero .hero-panel strong{font-size:28px}
+  .app-content>main .section{padding-top:34px;padding-bottom:34px}
+  .app-content>main .section-heading{align-items:flex-start;flex-direction:column;gap:8px}
+  .app-content>main .directory-page .card-grid,.app-content>main .dashboard-page .dashboard-grid,.app-content>main .dashboard-section .card-grid{grid-template-columns:1fr}
+  .app-content>main .dashboard-hero{padding:26px 23px}
+  .app-content>main .dashboard-page .dashboard-hero h1{font-size:38px!important}
+  .app-content>main .dashboard-orbit{display:none}
+  .app-content>main .dashboard-page .dashboard-cta{grid-column:auto}
+  .app-content>main .dashboard-page .dashboard-section{margin-top:38px}
+  .app-content>main .dashboard-page .dashboard-empty{align-items:flex-start;flex-wrap:wrap}
+  .app-content>main .dashboard-page .dashboard-empty .text-link{margin-left:34px}
+  .app-content>main .premium-messages{display:block;min-height:0}
+  .app-content>main .premium-messages .conversation-thread{min-height:540px}
+  .app-content>main .has-active-thread .conversation-list{display:none}
+  .app-content>main .messages-heading{align-items:flex-start}
+  .app-content>main .studio-hero{align-items:flex-start;flex-direction:column;padding:24px}
+  .app-content>main .studio-hero-mark{display:none}
+  .app-content>main .premium-studio .studio-layout{grid-template-columns:1fr}
+  .app-content>main .premium-studio .premium-draft-list .draft-item:not(:nth-of-type(-n+4)){display:flex}
+  .app-content>main .premium-studio .premium-editor .editor-body{min-height:260px}
+  .app-content>main .premium-studio .editor-footer{align-items:flex-start;flex-direction:column}
+  .app-content>main .premium-studio .editor-footer .editor-actions{width:100%;flex-wrap:wrap}
+  .app-content>main .premium-studio .editor-footer .editor-actions .button{flex:1}
+  .app-content>main .staff-page{padding-top:30px}
+  .app-content>main .staff-hero{align-items:flex-start;flex-direction:column}
+  .app-content>main .queue-stats{grid-template-columns:1fr}
+  .app-content>main .review-layout{grid-template-columns:1fr}
+  .app-content>main .review-list{order:2}
+  .app-content>main .review-detail{order:1}
+  .app-content>main .review-actions{justify-content:stretch;flex-direction:column}
+  .app-content>main .review-actions .button{width:100%}
+  .app-content>main .auth-page.auth-section{padding:30px 18px}
+  .app-content>main .auth-page .auth-story{min-height:0}
+  .app-content>main .auth-page .auth-quote,.app-content>main .auth-page .auth-benefits{display:none}
+  .app-content>main .auth-page .auth-story-copy{margin:34px 0 24px}
+  .app-content>main .auth-page .auth-story-copy h1{font-size:38px}
+  .app-content>main .auth-page .auth-card.auth-form-card{padding:28px 22px}
+}
+@media(max-width:480px){
+  .app-content>main .premium-hero{padding:36px 20px}
+  .app-content>main .premium-hero .hero-actions{align-items:stretch;flex-direction:column}
+  .app-content>main .premium-hero .hero-actions .button{width:100%}
+  .app-content>main .dashboard-hero-actions{align-items:stretch;flex-direction:column;gap:12px}
+  .app-content>main .dashboard-hero-actions .button{width:100%}
+  .app-content>main .dashboard-page .form-card-heading{flex-wrap:wrap}
+  .app-content>main .dashboard-page .form-card-heading .button{width:100%;margin:4px 0 0}
+  .app-content>main .dashboard-page .security-card .button{width:100%}
+  .app-content>main .premium-studio .editor-toolbar,.app-content>main .premium-studio .editor-heading,.app-content>main .premium-studio .editor-summary,.app-content>main .premium-studio .editor-fields,.app-content>main .premium-studio .editor-body,.app-content>main .premium-studio .editor-footer,.app-content>main .premium-studio .editor-note{padding-right:17px;padding-left:17px}
+  .app-content>main .premium-studio .editor-actions{align-items:stretch;flex-direction:column}
+  .app-content>main .application-page .form-row{flex-direction:column}
+  .app-content>main .application-page .payment-form{flex-direction:column}
+  .app-content>main .auth-page .auth-form-card .form-row{flex-direction:column}
+  .app-content>main .article-detail.social-article{padding-right:12px!important;padding-left:12px!important}
+}

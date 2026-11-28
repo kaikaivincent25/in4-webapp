@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { AlertCircle, BookOpen, CheckCircle2, ClipboardCheck, Compass, HelpCircle, Home, LayoutDashboard, LogOut, Menu, MessageCircle, PanelLeftClose, PanelLeftOpen, PenLine, Sparkles, UsersRound, X } from 'lucide-react'
+import { AlertCircle, BadgeCheck, BookOpen, CheckCircle2, ClipboardCheck, Compass, HelpCircle, Home, LayoutDashboard, LogOut, Menu, MessageCircle, PanelLeftClose, PanelLeftOpen, PenLine, Sparkles, UsersRound, X } from 'lucide-react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
 import { useAuth } from '../context/auth-context'
 
@@ -19,13 +19,21 @@ export default function Layout() {
     window.addEventListener('in4:alert', handleAlert)
     return () => { window.removeEventListener('in4:alert', handleAlert); window.clearTimeout(window.__in4AlertTimer) }
   }, [])
+  useEffect(() => {
+    if (!sidebarOpen) return undefined
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setSidebarOpen(false)
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [sidebarOpen])
   const closeSidebar = () => setSidebarOpen(false)
   return <div className={`site-shell${sidebarCollapsed ? ' sidebar-collapsed' : ''}`}>{alert && <div className={`global-alert ${alert.type === 'success' ? 'global-alert-success' : 'global-alert-error'}`} role="alert" aria-live="assertive"><span className="global-alert-icon">{alert.type === 'success' ? <CheckCircle2 size={20} /> : <AlertCircle size={20} />}</span><span>{alert.message}</span><button type="button" onClick={() => setAlert(null)} aria-label="Dismiss alert"><X size={17} /></button></div>}<div className="app-frame">
     <a className="skip-link" href="#main-content">Skip to content</a>
-    <aside id="primary-sidebar" className={`app-sidebar${sidebarOpen ? ' open' : ''}`}>
+    <aside id="primary-sidebar" aria-label="Primary navigation" className={`app-sidebar${sidebarOpen ? ' open' : ''}`}>
       <div className="sidebar-brand-row"><Link to="/" className="brand" onClick={closeSidebar}><span className="brand-mark">i</span><span className="brand-word">IN4</span></Link><button className="sidebar-close" type="button" onClick={closeSidebar} aria-label="Close navigation"><X size={19} /></button></div>
       <div className="sidebar-intro"><Sparkles size={16} /><span>A calmer way to learn</span></div>
-      <nav className="sidebar-nav" aria-label="Personal navigation"><div className="nav-group"><span className="nav-label">Your space</span>{user && <><NavigationLink to="/dashboard" icon={LayoutDashboard} onNavigate={closeSidebar}>Dashboard</NavigationLink><NavigationLink to="/messages" icon={MessageCircle} onNavigate={closeSidebar}>Messages</NavigationLink></>}{user && <><span className="nav-label nav-label-spaced">Professional tools</span><NavigationLink to="/studio" icon={PenLine} onNavigate={closeSidebar}>Expert studio</NavigationLink>{user.is_staff && <NavigationLink to="/staff/reviews" icon={ClipboardCheck} onNavigate={closeSidebar}>Review queue</NavigationLink>}</>}</div></nav>
+      <nav className="sidebar-nav" aria-label="Personal navigation"><div className="nav-group"><span className="nav-label">Your space</span>{user && <><NavigationLink to="/dashboard" icon={LayoutDashboard} onNavigate={closeSidebar}>Dashboard</NavigationLink><NavigationLink to="/messages" icon={MessageCircle} onNavigate={closeSidebar}>Messages</NavigationLink></>}{user && <><span className="nav-label nav-label-spaced">Professional tools</span><NavigationLink to="/apply-expert" icon={BadgeCheck} onNavigate={closeSidebar}>Become an expert</NavigationLink><NavigationLink to="/studio" icon={PenLine} onNavigate={closeSidebar}>Expert studio</NavigationLink>{user.is_staff && <NavigationLink to="/staff/reviews" icon={ClipboardCheck} onNavigate={closeSidebar}>Review queue</NavigationLink>}</>}</div></nav>
       <div className="sidebar-bottom"><Link to="/articles" className="sidebar-help" onClick={closeSidebar}><Compass size={17} /><span>Keep exploring</span></Link>{user ? <button className="sidebar-logout" type="button" onClick={logout}><LogOut size={17} /><span>Log out</span></button> : <Link to="/login" className="sidebar-login" onClick={closeSidebar}>Log in to your space</Link>}</div>
     </aside>
     {sidebarOpen && <button className="sidebar-scrim" aria-label="Close navigation" onClick={closeSidebar} />}
