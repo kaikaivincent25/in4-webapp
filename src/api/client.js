@@ -6,7 +6,7 @@ const API_BASE_URL = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'htt
 const ACCESS_KEY = 'in4_access_token'
 const REFRESH_KEY = 'in4_refresh_token'
 
-export const api = axios.create({ baseURL: `${API_BASE_URL}/api`, timeout: 60000, headers: { 'Content-Type': 'application/json' } })
+export const api = axios.create({ baseURL: `${API_BASE_URL}/api`, timeout: 60000 })
 
 api.interceptors.request.use((config) => {
   const token = sessionStorage.getItem(ACCESS_KEY)
@@ -103,7 +103,7 @@ export const communityAPI = { listExpertComments: async (slug, params = {}) => (
 export const engagementAPI = { save: async (articleId) => (await api.post('/engagements/saved/save/', { article_id: articleId })).data, unsave: async (articleId) => (await api.post('/engagements/saved/unsave/', { article_id: articleId })).data, saved: async () => (await api.get('/engagements/saved/')).data, savedCount: async () => (await api.get('/engagements/saved/count/')).data, isSaved: async (articleId) => (await api.get('/engagements/saved/check/', { params: { article_id: articleId } })).data, history: async () => (await api.get('/engagements/history/')).data, recordRead: async (articleId) => (await api.post('/engagements/history/record/', { article_id: articleId })).data, stats: async (params = {}) => (await api.get('/engagements/stats/', { params })).data, articleStats: async (articleId) => (await api.get(`/engagements/stats/${articleId}/`)).data }
 
 export const mediaAPI = {
-  uploadProfileImage: async (file) => { const form = new FormData(); form.append('file', file, file.name); return (await api.post('/media/profile-image/', form, { headers: { 'Content-Type': 'multipart/form-data' } })).data },
+  uploadProfileImage: async (file) => { const form = new FormData(); form.append('file', file, file.name); return (await api.post('/media/profile-image/', form)).data },
   removeProfileImage: async () => (await api.delete('/media/profile-image/')).data,
   uploadArticleImage: async (file) => { const form = new FormData(); form.append('file', file); return (await api.post('/media/article-image/', form)).data },
 }
