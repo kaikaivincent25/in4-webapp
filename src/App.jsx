@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext'
 import Layout from './components/Layout'
 import './App.css'
@@ -23,8 +23,12 @@ function RouteFallback() {
   return <div className="route-fallback" role="status" aria-live="polite"><span className="loading-orbit" aria-hidden="true"><span /></span><span>Loading your space...</span></div>
 }
 
+function NotFoundPage() {
+  return <section className="page-section"><span className="eyebrow">Page not found</span><h1>This page isn't available</h1><p>The address may be incorrect or the page may have moved.</p><Link to="/" className="button">Go to Discover</Link></section>
+}
+
 function App() {
-  return <ErrorBoundary><BrowserRouter><AuthProvider><Suspense fallback={<RouteFallback />}><Routes><Route element={<Layout />}><Route path="/" element={<HomePage />} /><Route path="/articles" element={<ArticlesPage />} /><Route path="/articles/:slug" element={<ArticleDetailPage />} /><Route path="/experts" element={<ExpertsPage />} /><Route path="/experts/:slug" element={<ExpertProfilePage />} /><Route path="/login" element={<LoginPage />} /><Route path="/register" element={<RegisterPage />} /><Route path="/dashboard" element={<DashboardPage />} /><Route path="/messages" element={<ConversationsPage />} /><Route path="/apply-expert" element={<ExpertApplicationPage />} /><Route path="/studio" element={<ExpertStudioPage />} /><Route path="/staff/reviews" element={<StaffReviewPage />} /><Route path="*" element={<Navigate to="/" replace />} /></Route></Routes></Suspense></AuthProvider></BrowserRouter></ErrorBoundary>
+  return <ErrorBoundary><BrowserRouter><AuthProvider><Suspense fallback={<RouteFallback />}><Routes><Route element={<Layout />}><Route path="/" element={<HomePage />} /><Route path="/articles" element={<ArticlesPage />} /><Route path="/articles/:slug" element={<ArticleDetailPage />} /><Route path="/experts" element={<ExpertsPage />} /><Route path="/experts/:slug" element={<ExpertProfilePage />} /><Route path="/login" element={<LoginPage />} /><Route path="/register" element={<RegisterPage />} /><Route path="/dashboard" element={<DashboardPage />} /><Route path="/messages" element={<ConversationsPage />} /><Route path="/apply-expert" element={<ExpertApplicationPage />} /><Route path="/studio" element={<ExpertStudioPage />} /><Route path="/staff/reviews" element={<StaffReviewPage />} /><Route path="*" element={<NotFoundPage />} /></Route></Routes></Suspense></AuthProvider></BrowserRouter></ErrorBoundary>
 }
 
 export default App
