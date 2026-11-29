@@ -107,7 +107,7 @@ export default function Layout() {
           </div>
           <nav className="top-nav" aria-label="Main navigation">
             <TopLink to="/" icon={Home} end>Discover</TopLink>
-            <TopLink to="/articles" icon={BookOpen}>Read</TopLink>
+            <TopLink to="/articles" icon={BookOpen}>Articles</TopLink>
             <TopLink to="/experts" icon={UsersRound}>Experts</TopLink>
           </nav>
           <div className="header-context"><span className="status-dot" />A calmer way to find what matters</div>

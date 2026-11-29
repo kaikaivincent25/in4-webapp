@@ -315,3 +315,95 @@
     transition-duration:90ms;
   }
 }
+
+/* Application-scale typography: keep headings clear without poster-style sizing */
+.app-content>main h1,
+.app-content>main h2,
+.app-content>main h3{
+  text-wrap:balance;
+}
+.app-content>main .hero-copy h1,
+.app-content>main .premium-hero .hero-copy h1,
+.app-content>main .auth-story-copy h1,
+.app-content>main .auth-card h1,
+.app-content>main .page-intro h1,
+.app-content>main .article-detail h1,
+.app-content>main .dashboard-hero h1,
+.app-content>main .dashboard-page .dashboard-hero h1,
+.app-content>main .studio-hero h1,
+.app-content>main .staff-hero h1,
+.app-content>main .messages-heading h1,
+.app-content>main .application-page>h1,
+.app-content>main .profile-hero h1{
+  max-width:680px;
+  font-size:clamp(38px,4vw,46px)!important;
+  line-height:1.12;
+  letter-spacing:-1.25px;
+}
+.app-content>main .section-heading h2,
+.app-content>main .dashboard-page .section-heading h2,
+.app-content>main .expert-profile-page .section-heading h2,
+.app-content>main .application-form h2,
+.app-content>main .application-step h2,
+.app-content>main .review-heading h2{
+  font-size:25px!important;
+  line-height:1.2;
+  letter-spacing:-.55px;
+}
+.app-content>main .card h3,
+.app-content>main .dashboard-page h3,
+.app-content>main .thread-placeholder h2,
+.app-content>main .auth-form-heading h2,
+.app-content>main .footer-column strong{
+  font-size:18px;
+  line-height:1.3;
+}
+.app-content>main .premium-hero .hero-panel strong{
+  max-width:280px;
+  font-size:25px;
+  line-height:1.2;
+  letter-spacing:-.5px;
+}
+.app-content>main .hero-copy p,
+.app-content>main .page-intro p,
+.app-content>main .dashboard-hero p,
+.app-content>main .studio-hero p,
+.app-content>main .staff-hero p,
+.app-content>main .application-page>p,
+.app-content>main .auth-story-copy p,
+.app-content>main .auth-form-heading p{
+  font-size:16px;
+  line-height:1.65;
+}
+.app-content>main .social-post-body p,
+.app-content>main .article-body,
+.app-content>main .premium-studio .editor-body{
+  font-size:17px!important;
+  line-height:1.75;
+}
+.app-content>main .article-card h3{font-size:18px}
+.app-content>main .profile-bio{font-size:15px}
+
+@media(max-width:780px){
+  .app-content>main .hero-copy h1,
+  .app-content>main .premium-hero .hero-copy h1,
+  .app-content>main .auth-story-copy h1,
+  .app-content>main .auth-card h1,
+  .app-content>main .page-intro h1,
+  .app-content>main .article-detail h1,
+  .app-content>main .dashboard-hero h1,
+  .app-content>main .dashboard-page .dashboard-hero h1,
+  .app-content>main .studio-hero h1,
+  .app-content>main .staff-hero h1,
+  .app-content>main .messages-heading h1,
+  .app-content>main .application-page>h1,
+  .app-content>main .profile-hero h1{
+    font-size:34px!important;
+  }
+  .app-content>main .section-heading h2,
+  .app-content>main .dashboard-page .section-heading h2,
+  .app-content>main .expert-profile-page .section-heading h2{
+    font-size:23px!important;
+  }
+  .app-content>main .premium-hero .hero-panel strong{font-size:23px}
+}
