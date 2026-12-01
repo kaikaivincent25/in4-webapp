@@ -18,6 +18,9 @@ const ConversationsPage = lazy(() => import('./pages/ConversationsPage'))
 const ExpertApplicationPage = lazy(() => import('./pages/ExpertApplicationPage'))
 const ExpertStudioPage = lazy(() => import('./pages/ExpertStudioPage'))
 const StaffReviewPage = lazy(() => import('./pages/StaffReviewPage'))
+const ForgotPasswordPage = lazy(() => import('./pages/ForgotPasswordPage'))
+const ResetPasswordPage = lazy(() => import('./pages/ResetPasswordPage'))
+const VerifyEmailPage = lazy(() => import('./pages/VerifyEmailPage'))
 
 function RouteFallback() {
   return <div className="route-fallback" role="status" aria-live="polite"><span className="loading-orbit" aria-hidden="true"><span /></span><span>Loading your space...</span></div>
@@ -28,7 +31,7 @@ function NotFoundPage() {
 }
 
 function App() {
-  return <ErrorBoundary><BrowserRouter><AuthProvider><Suspense fallback={<RouteFallback />}><Routes><Route element={<Layout />}><Route path="/" element={<HomePage />} /><Route path="/articles" element={<ArticlesPage />} /><Route path="/articles/:slug" element={<ArticleDetailPage />} /><Route path="/experts" element={<ExpertsPage />} /><Route path="/experts/:slug" element={<ExpertProfilePage />} /><Route path="/login" element={<LoginPage />} /><Route path="/register" element={<RegisterPage />} /><Route path="/dashboard" element={<DashboardPage />} /><Route path="/messages" element={<ConversationsPage />} /><Route path="/apply-expert" element={<ExpertApplicationPage />} /><Route path="/studio" element={<ExpertStudioPage />} /><Route path="/staff/reviews" element={<StaffReviewPage />} /><Route path="*" element={<NotFoundPage />} /></Route></Routes></Suspense></AuthProvider></BrowserRouter></ErrorBoundary>
+  return <ErrorBoundary><BrowserRouter><AuthProvider><Suspense fallback={<RouteFallback />}><Routes><Route element={<Layout />}><Route path="/" element={<HomePage />} /><Route path="/articles" element={<ArticlesPage />} /><Route path="/articles/:slug" element={<ArticleDetailPage />} /><Route path="/experts" element={<ExpertsPage />} /><Route path="/experts/:slug" element={<ExpertProfilePage />} /><Route path="/login" element={<LoginPage />} /><Route path="/register" element={<RegisterPage />} /><Route path="/forgot-password" element={<ForgotPasswordPage />} /><Route path="/reset-password" element={<ResetPasswordPage />} /><Route path="/verify-email" element={<VerifyEmailPage />} /><Route path="/dashboard" element={<DashboardPage />} /><Route path="/messages" element={<ConversationsPage />} /><Route path="/apply-expert" element={<ExpertApplicationPage />} /><Route path="/studio" element={<ExpertStudioPage />} /><Route path="/staff/reviews" element={<StaffReviewPage />} /><Route path="*" element={<NotFoundPage />} /></Route></Routes></Suspense></AuthProvider></BrowserRouter></ErrorBoundary>
 }
 
 export default App

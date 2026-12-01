@@ -69,6 +69,10 @@ export const authAPI = {
   updateProfile: async ({ firstName, lastName }) => (await api.put('/auth/profile/', { first_name: firstName?.trim() || null, last_name: lastName?.trim() || null })).data,
   changePassword: async ({ oldPassword, newPassword, newPasswordConfirm }) => (await api.post('/auth/change-password/', { old_password: oldPassword, new_password: newPassword, new_password_confirm: newPasswordConfirm })).data,
   logout: async () => { try { await api.post('/auth/logout/') } finally { clearAuthTokens() } },
+  forgotPassword: async (email) => (await api.post('/auth/forgot-password/', { email })).data,
+  resetPassword: async ({ token, newPassword, newPasswordConfirm }) => (await api.post('/auth/reset-password/', { token, new_password: newPassword, new_password_confirm: newPasswordConfirm })).data,
+  verifyEmail: async (token) => (await api.post('/auth/verify-email/', { token })).data,
+  resendVerificationEmail: async () => (await api.post('/auth/verification-email/resend/')).data,
 }
 export const articleAPI = { list: async (params = {}) => (await api.get('/articles/', { params })).data, get: async (slug) => (await api.get(`/articles/${slug}/`)).data }
 articleAPI.listDrafts = async () => (await api.get('/articles/drafts/')).data

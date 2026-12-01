@@ -15,7 +15,9 @@ export default function ExpertStudioPage() {
   const openDraft = async (id) => { try { const data = await articleAPI.getDraft(id); setDraftId(data.id); setDraft({ title: data.title || '', summary: data.summary || '', body: data.body || '', category_id: data.category_id || '', featured_image: data.featured_image || '' }); setMessage('Draft loaded.'); setError('') } catch (err) { setError(getApiError(err)) } }
   useEffect(() => {
     const openDraftId = location.state?.openDraftId
-    if (openDraftId && user) openDraft(openDraftId)
+    if (!openDraftId || !user) return undefined
+    const timer = window.setTimeout(() => openDraft(openDraftId), 0)
+    return () => window.clearTimeout(timer)
   }, [location.state, user])
   const publish = async () => { if (!draftId) return; setBusy(true); setError(''); try { const data = await articleAPI.publishDraft(draftId); setMessage(data.message); setDraftId(null); setDraft(emptyDraft); load(); navigate(`/articles/${data.article.slug}`) } catch (err) { setError(getApiError(err)) } finally { setBusy(false) } }
   const uploadFeaturedImage = async (event) => {
