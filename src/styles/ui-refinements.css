@@ -902,3 +902,141 @@ body,.site-shell{
     flex:0 0 auto;
   }
 }
+
+/* Distinct dark chrome keeps navigation separate from page content. */
+.app-sidebar{
+  border-right-color:#284b5b;
+  background:linear-gradient(180deg,#173b4d 0%,#123344 100%);
+  color:#e7f0ed;
+}
+.sidebar-brand-row .brand,.mobile-brand{
+  color:#f5f7f2;
+}
+.sidebar-brand-row .brand-mark,.mobile-brand .brand-mark{
+  background:#d98563;
+  color:#173547;
+  box-shadow:none;
+}
+.sidebar-close{
+  color:#b5c9ca;
+}
+.sidebar-intro{
+  border-color:rgba(191,220,211,.16)!important;
+  background:rgba(231,242,235,.08)!important;
+  color:#b7d8d0!important;
+}
+.nav-label{
+  color:#91adb1;
+}
+.sidebar-link{
+  color:#c2d2d1;
+}
+.sidebar-link:hover,.sidebar-help:hover,.sidebar-logout:hover{
+  background:rgba(231,242,235,.09);
+  color:#fff;
+}
+.sidebar-link.active{
+  border-color:rgba(159,225,208,.16);
+  background:rgba(159,225,208,.13)!important;
+  color:#b9eadc!important;
+  box-shadow:inset 3px 0 #9fe1d0;
+}
+.sidebar-link svg,.sidebar-link:hover svg,.sidebar-link.active svg{
+  color:#9fe1d0;
+}
+.sidebar-bottom{
+  border-top-color:rgba(191,220,211,.17);
+}
+.sidebar-help,.sidebar-logout{
+  color:#c2d2d1;
+}
+.sidebar-login{
+  background:#d98563;
+  color:#173547;
+}
+.sidebar-login:hover{
+  background:#e39776;
+  color:#173547;
+}
+.site-header{
+  border-bottom-color:#284b5b;
+  background:rgba(23,59,77,.97);
+  box-shadow:0 5px 18px rgba(13,42,55,.14);
+  color:#e7f0ed;
+}
+.top-nav{
+  border-color:rgba(191,220,211,.16);
+  background:rgba(7,32,44,.3);
+}
+.top-nav-link{
+  color:#c2d2d1;
+}
+.top-nav-link:hover{
+  background:rgba(231,242,235,.09);
+  color:#fff;
+}
+.top-nav-link.active{
+  background:rgba(159,225,208,.13);
+  color:#b9eadc;
+  box-shadow:none;
+}
+.top-nav-link.active svg{
+  color:#9fe1d0;
+}
+.top-nav-link.active:after{
+  background:#d98563;
+}
+.header-context{
+  color:#b5c9ca;
+}
+.status-dot{
+  background:#9fe1d0;
+  box-shadow:0 0 0 4px rgba(159,225,208,.14);
+}
+.sidebar-toggle,.mobile-menu{
+  border-color:rgba(191,220,211,.24);
+  background:rgba(231,242,235,.08);
+  color:#e7f0ed;
+}
+.sidebar-toggle:hover,.mobile-menu:hover{
+  border-color:rgba(191,220,211,.4);
+  background:rgba(231,242,235,.14);
+  color:#fff;
+}
+.profile-chip{
+  color:#f5f7f2;
+}
+.profile-chip>span{
+  background:rgba(159,225,208,.16)!important;
+  color:#b9eadc!important;
+}
+.header-actions .button{
+  border-color:#d98563;
+  background:#d98563;
+  color:#173547;
+  box-shadow:none;
+}
+.header-actions .button:hover{
+  border-color:#e39776;
+  background:#e39776;
+  color:#173547;
+  box-shadow:none;
+}
+.header-actions .button-ghost{
+  border:1px solid rgba(191,220,211,.25);
+  color:#e7f0ed;
+}
+.header-actions .button-ghost:hover{
+  border-color:rgba(191,220,211,.45);
+  background:rgba(231,242,235,.09);
+  color:#fff;
+}
+@media(max-width:780px){
+  .top-nav{
+    border-color:rgba(191,220,211,.16);
+    background:transparent;
+  }
+  .top-nav-link.active{
+    background:rgba(159,225,208,.13);
+  }
+}
