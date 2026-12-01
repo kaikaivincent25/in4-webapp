@@ -88,6 +88,8 @@ articleAPI.submitRevision = async (draftId, revision) => (await api.post(`/artic
 articleAPI.listMyRevisions = async (params = {}) => (await api.get('/articles/me/revisions/', { params })).data
 articleAPI.reviewQueue = async () => (await api.get('/articles/revisions/review-queue/')).data
 articleAPI.reviewRevision = async (revisionId, status, reviewerNote) => (await api.patch(`/articles/revisions/${revisionId}/review/`, { status, reviewer_note: reviewerNote || null })).data
+articleAPI.assignRevision = async (revisionId) => (await api.patch(`/articles/revisions/${revisionId}/assign/`)).data
+articleAPI.editorialSummary = async () => (await api.get('/articles/revisions/editorial-summary/')).data
 articleAPI.deleteArticle = async (articleId) => (await api.delete(`/articles/${articleId}/`)).data
 export const expertAPI = { list: async (params = {}) => (await api.get('/experts/', { params })).data, get: async (slug) => (await api.get(`/experts/${slug}/`)).data }
 expertAPI.apply = async (payload) => (await api.post('/experts/apply/', { profession: payload.profession, license_number: payload.licenseNumber, license_issuer: payload.licenseIssuer, bio: payload.bio, expertise_areas: payload.expertiseAreas, organization: payload.organization, location: payload.location, languages: payload.languages, consultation_methods: payload.consultationMethods })).data
