@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import { AlertCircle, BadgeCheck, BookOpen, CheckCircle2, ClipboardCheck, Compass, HelpCircle, Home, LayoutDashboard, LogOut, Menu, MessageCircle, PanelLeftClose, PanelLeftOpen, PenLine, Sparkles, UsersRound, X } from 'lucide-react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
+import { communityAPI } from '../api/client'
 import { useAuth } from '../context/auth-context'
 import DevelopmentNotice from './DevelopmentNotice'
 
-function NavigationLink({ to, icon: Icon, children, end, onNavigate, className = '' }) {
+function NavigationLink({ to, icon: Icon, children, end, onNavigate, className = '', badge = 0 }) {
   return <NavLink
     to={to}
     end={end}
@@ -13,7 +14,7 @@ function NavigationLink({ to, icon: Icon, children, end, onNavigate, className =
     className={({ isActive }) => `sidebar-link${isActive ? ' active' : ''}${className ? ` ${className}` : ''}`}
   >
     <Icon size={17} strokeWidth={1.8} aria-hidden="true" />
-    <span>{children}</span>
+    <span className="sidebar-link-label">{children}{badge > 0 && <span className="sidebar-link-badge" aria-label={`${badge} unread`}>{badge > 99 ? '99+' : badge}</span>}</span>
   </NavLink>
 }
 
@@ -34,6 +35,28 @@ export default function Layout() {
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
   const [alert, setAlert] = useState(null)
+  const [unreadCount, setUnreadCount] = useState(0)
+
+  useEffect(() => {
+    if (!user) {
+      return undefined
+    }
+    let active = true
+    const refreshUnread = () => {
+      communityAPI.unreadSummary()
+        .then((data) => { if (active) setUnreadCount(data.unread_count || 0) })
+        .catch(() => {})
+    }
+    refreshUnread()
+    const interval = window.setInterval(refreshUnread, 15000)
+    const handleUnreadRefresh = () => refreshUnread()
+    window.addEventListener('in4:unread-refresh', handleUnreadRefresh)
+    return () => {
+      active = false
+      window.clearInterval(interval)
+      window.removeEventListener('in4:unread-refresh', handleUnreadRefresh)
+    }
+  }, [user])
 
   useEffect(() => {
     const handleAlert = (event) => {
@@ -82,7 +105,7 @@ export default function Layout() {
             <span className="nav-label">Your space</span>
             {user && <>
               <NavigationLink to="/dashboard" icon={LayoutDashboard} onNavigate={closeSidebar}>Dashboard</NavigationLink>
-              <NavigationLink to="/messages" icon={MessageCircle} onNavigate={closeSidebar}>Messages</NavigationLink>
+              <NavigationLink to="/messages" icon={MessageCircle} onNavigate={closeSidebar} badge={unreadCount}>Messages</NavigationLink>
               <span className="nav-label nav-label-spaced">Professional tools</span>
               <NavigationLink to="/apply-expert" icon={BadgeCheck} onNavigate={closeSidebar}>Become an expert</NavigationLink>
               <NavigationLink to="/studio" icon={PenLine} onNavigate={closeSidebar}>Expert studio</NavigationLink>

@@ -26,10 +26,14 @@ export default function ExpertProfilePage() {
   const [vouchNote, setVouchNote] = useState('')
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
+  const [availability, setAvailability] = useState([])
+  const [consultation, setConsultation] = useState({ startsAt: '', method: 'Online', topic: '', notes: '' })
+  const [bookingBusy, setBookingBusy] = useState(false)
 
   useEffect(() => {
     expertAPI.get(slug).then(setExpert).catch((err) => setError(getApiError(err)))
     communityAPI.listExpertComments(slug).then((data) => setComments(data.results || [])).catch((err) => setError(getApiError(err)))
+    expertAPI.publicAvailability(slug).then(setAvailability).catch(() => setAvailability([]))
   }, [slug])
 
   useEffect(() => {
@@ -58,6 +62,29 @@ export default function ExpertProfilePage() {
       setVouchNote('')
     } catch (err) {
       setError(getApiError(err))
+    }
+  }
+
+  const requestConsultation = async (event) => {
+    event.preventDefault()
+    if (!consultation.startsAt || !consultation.topic.trim()) return
+    setBookingBusy(true)
+    setError('')
+    try {
+      const result = await expertAPI.createConsultation({
+        expert_id: expert.id,
+        starts_at: new Date(consultation.startsAt).toISOString(),
+        duration_minutes: 30,
+        consultation_method: consultation.method,
+        topic: consultation.topic.trim(),
+        notes: consultation.notes.trim() || null,
+      })
+      setMessage(`Consultation request sent. Status: ${result.status}.`)
+      setConsultation({ startsAt: '', method: 'Online', topic: '', notes: '' })
+    } catch (err) {
+      setError(getApiError(err))
+    } finally {
+      setBookingBusy(false)
     }
   }
 
@@ -104,6 +131,19 @@ export default function ExpertProfilePage() {
 
     {message && <p className="success-message">{message}</p>}
     {error && <p className="error-message">{error}</p>}
+
+    {user ? <section className="expert-consultation-card">
+      <span className="eyebrow">Request guidance</span>
+      <h2>Consult with {expert.name}</h2>
+      {availability.length > 0 && <p className="consultation-availability">General availability: {availability.map((item) => `${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][item.weekday]} ${item.start_time}-${item.end_time}`).join(', ')}</p>}
+      <form className="consultation-form" onSubmit={requestConsultation}>
+        <label>Date and time<input type="datetime-local" required value={consultation.startsAt} onChange={(event) => setConsultation({ ...consultation, startsAt: event.target.value })} /></label>
+        <label>Consultation method<select value={consultation.method} onChange={(event) => setConsultation({ ...consultation, method: event.target.value })}><option value="Online">Online</option><option value="Phone">Phone</option><option value="In person">In person</option></select></label>
+        <label>What would you like help with?<input required maxLength={200} value={consultation.topic} onChange={(event) => setConsultation({ ...consultation, topic: event.target.value })} placeholder="Brief topic" /></label>
+        <label>Context<textarea maxLength={3000} rows="3" value={consultation.notes} onChange={(event) => setConsultation({ ...consultation, notes: event.target.value })} placeholder="Share only what is necessary" /></label>
+        <button className="button" disabled={bookingBusy}>{bookingBusy ? 'Sending request…' : 'Request consultation'}</button>
+      </form>
+    </section> : <p className="login-note">Log in to request a consultation with this verified expert.</p>}
 
     <section className="expert-articles-section">
       <div className="section-heading">

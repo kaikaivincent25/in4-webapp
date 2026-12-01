@@ -720,6 +720,96 @@
   }
 }
 
+.directory-search{
+  display:grid;
+  gap:14px;
+  margin-bottom:18px;
+}
+.directory-search .search-bar{
+  max-width:none;
+  width:100%;
+  margin-bottom:0;
+}
+.directory-controls{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.directory-controls label{
+  display:grid;
+  gap:6px;
+  min-width:190px;
+  color:#6b7f88;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.2px;
+}
+.directory-controls select{
+  min-height:42px;
+  padding:9px 36px 9px 12px;
+  border:1px solid #d6e2e7;
+  border-radius:10px;
+  background:#fff;
+  color:#17364b;
+  font-size:13px;
+  outline:none;
+}
+.directory-controls select:focus{
+  border-color:#429a9b;
+  box-shadow:0 0 0 4px rgba(25,126,136,.10);
+}
+.directory-results-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin:8px 0 16px;
+  color:#607984;
+  font-size:13px;
+}
+.directory-reset{
+  border:0;
+  background:transparent;
+  color:#197e88;
+  font-size:12px;
+  font-weight:800;
+  cursor:pointer;
+}
+.directory-pagination{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:18px;
+  margin-top:28px;
+  color:#607984;
+  font-size:12px;
+}
+.directory-pagination .button{
+  min-width:92px;
+  box-shadow:none;
+}
+.directory-page .empty-state{
+  display:grid;
+  justify-items:start;
+  gap:8px;
+  text-align:left;
+}
+.directory-page .empty-state p{
+  margin:0;
+}
+
+@media(max-width:780px){
+  .directory-controls,
+  .directory-controls label{
+    width:100%;
+  }
+  .directory-controls label{
+    min-width:0;
+  }
+  .directory-pagination{
+    justify-content:space-between;
+  }
+}
+
 /* Professional light-blue accents on calm, neutral surfaces */
 :root{
   --ink:#17364b;
@@ -1144,3 +1234,13 @@ body,.site-shell{
     background:rgba(159,225,208,.13);
   }
 }
+/* Expert consultation requests */
+.expert-consultation-card{margin:0 0 42px;padding:24px;border:1px solid #dce7df;border-radius:16px;background:#fff}
+.expert-consultation-card h2{margin:0 0 8px;font-size:25px}
+.consultation-availability{margin:0 0 18px;color:#607984;font-size:13px}
+.consultation-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.consultation-form label{display:grid;gap:7px;color:#718c96;font-size:12px;font-weight:800}
+.consultation-form input,.consultation-form select,.consultation-form textarea{width:100%;padding:11px 12px;border:1px solid #d4e4e0;border-radius:9px;background:#fbfdfb;color:#17364b;font-size:14px}
+.consultation-form textarea{resize:vertical}
+.consultation-form label:nth-of-type(4),.consultation-form .button{grid-column:1/-1}
+@media(max-width:780px){.consultation-form{grid-template-columns:1fr}.consultation-form label:nth-of-type(4),.consultation-form .button{grid-column:auto}}
