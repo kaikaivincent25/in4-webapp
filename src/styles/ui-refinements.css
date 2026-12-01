@@ -338,7 +338,111 @@
   max-width:680px;
   font-size:clamp(38px,4vw,46px)!important;
   line-height:1.12;
-  letter-spacing:-1.25px;
+}
+
+.development-notice-backdrop{
+  position:fixed;
+  z-index:200;
+  inset:0;
+  display:grid;
+  place-items:center;
+  overflow-y:auto;
+  padding:24px;
+  background:rgba(8,29,48,.72);
+  backdrop-filter:blur(7px);
+}
+.development-notice{
+  width:min(100%,680px);
+  max-height:calc(100vh - 48px);
+  max-height:calc(100dvh - 48px);
+  overflow-y:auto;
+  padding:clamp(24px,5vw,42px);
+  border:1px solid #dceaf5;
+  border-radius:22px;
+  background:#fff;
+  box-shadow:0 28px 80px rgba(3,25,43,.32);
+}
+.development-notice-eyebrow{
+  color:#1677c8;
+  font-size:11px;
+  font-weight:850;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+}
+.development-notice h1{
+  margin:12px 0 10px;
+  color:#102b46;
+  font-family:Georgia,"Times New Roman",Times,serif;
+  font-size:clamp(27px,5vw,36px);
+  line-height:1.15;
+  letter-spacing:-1px;
+}
+.development-notice-intro{
+  margin:0;
+  color:#47627d;
+  font-size:15px;
+  line-height:1.6;
+}
+.development-notice-copy{
+  max-height:min(38vh,330px);
+  overflow-y:auto;
+  margin:22px 0;
+  padding:20px;
+  border:1px solid #e3edf5;
+  border-radius:14px;
+  background:#f8fbfe;
+}
+.development-notice-copy h2{
+  margin:0 0 6px;
+  color:#102b46;
+  font-size:14px;
+}
+.development-notice-copy p{
+  margin:0 0 17px;
+  color:#47627d;
+  font-size:13px;
+  line-height:1.65;
+}
+.development-notice-copy p:last-child{margin-bottom:0}
+.development-notice-confirm{
+  display:flex;
+  align-items:flex-start;
+  gap:11px;
+  color:#253f56;
+  font-size:13px;
+  font-weight:650;
+  line-height:1.5;
+  cursor:pointer;
+}
+.development-notice-confirm input{
+  flex:none;
+  width:18px;
+  height:18px;
+  margin:1px 0 0;
+  accent-color:#1677c8;
+}
+.development-notice-accept{
+  width:100%;
+  margin-top:18px;
+}
+.development-notice-accept:disabled{
+  cursor:not-allowed;
+}
+.development-notice-error{
+  margin:12px 0 0;
+  color:#9e3343;
+  font-size:13px;
+  line-height:1.5;
+}
+@media(max-width:480px){
+  .development-notice-backdrop{padding:12px}
+  .development-notice{
+    max-height:calc(100vh - 24px);
+    max-height:calc(100dvh - 24px);
+    padding:22px 18px;
+    border-radius:17px;
+  }
+  .development-notice-copy{max-height:34vh;padding:16px}
 }
 .app-content>main .section-heading h2,
 .app-content>main .dashboard-page .section-heading h2,

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { AlertCircle, BadgeCheck, BookOpen, CheckCircle2, ClipboardCheck, Compass, HelpCircle, Home, LayoutDashboard, LogOut, Menu, MessageCircle, PanelLeftClose, PanelLeftOpen, PenLine, Sparkles, UsersRound, X } from 'lucide-react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
 import { useAuth } from '../context/auth-context'
+import DevelopmentNotice from './DevelopmentNotice'
 
 function NavigationLink({ to, icon: Icon, children, end, onNavigate, className = '' }) {
   return <NavLink
@@ -61,7 +62,8 @@ export default function Layout() {
 
   const closeSidebar = () => setSidebarOpen(false)
 
-  return <div className={`site-shell${sidebarCollapsed ? ' sidebar-collapsed' : ''}`}>
+  return <DevelopmentNotice>
+    <div className={`site-shell${sidebarCollapsed ? ' sidebar-collapsed' : ''}`}>
     {alert && <div className={`global-alert ${alert.type === 'success' ? 'global-alert-success' : 'global-alert-error'}`} role="alert" aria-live="assertive">
       <span className="global-alert-icon">{alert.type === 'success' ? <CheckCircle2 size={20} /> : <AlertCircle size={20} />}</span>
       <span>{alert.message}</span>
@@ -152,5 +154,6 @@ export default function Layout() {
         </footer>
       </div>
     </div>
-  </div>
+    </div>
+  </DevelopmentNotice>
 }
