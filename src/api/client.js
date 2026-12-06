@@ -50,12 +50,12 @@ export const getApiError = (error) => {
   }
   const data = error.response.data || {}
   const detail = data.message || data.detail
-  if (typeof detail === 'string' && detail.trim()) return detail
-  if (detail && typeof detail === 'object') return Object.values(detail).flat().filter(Boolean).join(' ')
   if (data.errors && typeof data.errors === 'object') {
     const messages = Object.entries(data.errors).flatMap(([field, values]) => (Array.isArray(values) ? values : [values]).map((value) => `${field === 'request' ? '' : `${field}: `}${value}`.trim()))
     if (messages.length) return messages.join(' ')
   }
+  if (typeof detail === 'string' && detail.trim()) return detail
+  if (detail && typeof detail === 'object') return Object.values(detail).flat().filter(Boolean).join(' ')
   if (error.response.status === 401) return 'Your session has expired. Please sign in again.'
   if (error.response.status === 403) return 'You do not have permission to perform this action.'
   if (error.response.status === 404) return 'The requested information could not be found.'
@@ -75,7 +75,7 @@ export const authAPI = {
   resendVerificationEmail: async () => (await api.post('/auth/verification-email/resend/')).data,
 }
 export const articleAPI = { list: async (params = {}) => (await api.get('/articles/', { params })).data, get: async (slug) => (await api.get(`/articles/${slug}/`)).data }
-articleAPI.listDrafts = async () => (await api.get('/articles/drafts/')).data
+articleAPI.listDrafts = async (params = {}) => (await api.get('/articles/drafts/', { params })).data
 articleAPI.listMyDraftArticles = async (params = {}) => (await api.get('/articles/me/drafts/', { params })).data
 articleAPI.getDraft = async (draftId) => (await api.get(`/articles/drafts/${draftId}/`)).data
 articleAPI.createDraft = async (draft) => (await api.post('/articles/drafts/', { title: draft.title || null, summary: draft.summary || null, body: draft.body || null, category_id: draft.category_id ? Number(draft.category_id) : null, featured_image: draft.featured_image || null })).data

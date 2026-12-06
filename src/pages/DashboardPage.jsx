@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
-import { ArrowUpRight, BookOpen, Check, Clock3, Compass, LockKeyhole, ShieldCheck, Sparkles, UserRound } from 'lucide-react'
-import { Link } from 'react-router-dom'
-import { authAPI, categoryAPI, emitAlert, engagementAPI, expertAPI, getApiError, mediaAPI } from '../api/client'
+import { ArrowUpRight, BookOpen, Check, Clock3, Compass, LockKeyhole, PenLine, ShieldCheck, Sparkles, UserRound } from 'lucide-react'
+import { Link, useNavigate } from 'react-router-dom'
+import { articleAPI, authAPI, categoryAPI, emitAlert, engagementAPI, expertAPI, getApiError, mediaAPI } from '../api/client'
 import ArticleCard from '../components/ArticleCard'
 import { LoadingState } from '../components/AsyncState'
 import { useAuth } from '../context/auth-context'
@@ -10,7 +10,9 @@ import '../styles/dashboard.css'
 
 export default function DashboardPage() {
   const { user, loading } = useAuth()
+  const navigate = useNavigate()
   const [saved, setSaved] = useState([]); const [history, setHistory] = useState([]); const [stats, setStats] = useState(null)
+  const [drafts, setDrafts] = useState([])
   const [categories, setCategories] = useState([])
   const [topicPreferences, setTopicPreferences] = useState([])
   const [recommendations, setRecommendations] = useState(null)
@@ -24,6 +26,7 @@ export default function DashboardPage() {
   const [profile, setProfile] = useState({ firstName: '', lastName: '' }); const [passwords, setPasswords] = useState({ oldPassword: '', newPassword: '', newPasswordConfirm: '' }); const [showPasswordForm, setShowPasswordForm] = useState(false)
   const [error, setError] = useState(''); const [message, setMessage] = useState(''); const [busy, setBusy] = useState(false)
   useEffect(() => { if (!user) return; Promise.all([engagementAPI.saved(), engagementAPI.history(), engagementAPI.savedCount(), engagementAPI.topicPreferences(), engagementAPI.recommendations(), categoryAPI.list(), expertAPI.myConsultations(), expertAPI.myAvailability().catch(() => []), engagementAPI.collections()]).then(([savedData, historyData, savedCount, preferences, recommendationData, categoryData, consultationData, availabilityData, collectionData]) => { setSaved(savedData.results || []); setHistory(historyData.results || []); setStats(savedCount); setTopicPreferences(preferences.category_slugs || []); setRecommendations(recommendationData); setCategories(categoryData); setConsultations(consultationData); setAvailability(availabilityData); setCollections(collectionData) }).catch((err) => setError(getApiError(err))) }, [user])
+  useEffect(() => { if (!user?.is_provider) return; articleAPI.listDrafts().then((data) => setDrafts(data.results || [])).catch(() => {}) }, [user])
   const updateProfile = async (event) => { event.preventDefault(); setBusy(true); setError(''); try { await authAPI.updateProfile({ firstName: profile.firstName.trim() || user.first_name?.trim() || null, lastName: profile.lastName.trim() || user.last_name?.trim() || null }); setMessage('Your profile has been updated.'); emitAlert('Your profile has been updated.', 'success') } catch (err) { setError(getApiError(err)) } finally { setBusy(false) } }
   const changePassword = async (event) => { event.preventDefault(); setBusy(true); setError(''); try { await authAPI.changePassword(passwords); setPasswords({ oldPassword: '', newPassword: '', newPasswordConfirm: '' }); setShowPasswordForm(false); setMessage('Your password has been changed successfully.'); } catch (err) { setError(getApiError(err)) } finally { setBusy(false) } }
   const resendVerification = async () => { setBusy(true); setError(''); try { const data = await authAPI.resendVerificationEmail(); setMessage(data.message); emitAlert(data.message, 'success') } catch (err) { setError(getApiError(err)) } finally { setBusy(false) } }
@@ -139,7 +142,8 @@ export default function DashboardPage() {
   const savedCount = stats?.saved_count ?? saved.length
   return <section className="page-section dashboard-page">
     <div className="dashboard-hero"><div className="dashboard-hero-copy"><div className="dashboard-kicker"><Sparkles size={15} /> YOUR IN4 SPACE</div><h1>Welcome back, {user.first_name || user.email}</h1><p>A thoughtful place to keep the ideas, stories, and support that help you move forward.</p><div className="dashboard-hero-actions"><Link to="/articles" className="button">Explore the library <ArrowUpRight size={16} /></Link><Link to="/experts" className="dashboard-secondary-link">Find an expert</Link></div></div><div className="dashboard-orbit" aria-hidden="true"><span className="orbit-ring orbit-ring-one" /><span className="orbit-ring orbit-ring-two" /><span className="orbit-core"><Compass size={27} /></span><span className="orbit-label">YOUR<br />NEXT STEP</span></div></div>
-    {message && <p className="success-message"><Check size={16} /> {message}</p>}{error && <p className="error-message">{error}</p>}
+     {message && <p className="success-message"><Check size={16} /> {message}</p>}{error && <p className="error-message">{error}</p>}
+     {user.is_provider && <div className="dashboard-section drafts-section"><div className="section-heading"><div><span className="eyebrow">Professional tools</span><h2>Your article drafts</h2><p className="section-description">Pick up where you left off or start a new article.</p></div><Link to="/studio" className="text-link">Open studio <ArrowUpRight size={15} /></Link></div>{drafts.length ? <div className="draft-dashboard-list">{drafts.slice(0, 4).map((draft) => <button type="button" className="draft-dashboard-item" key={draft.id} onClick={() => navigate('/studio', { state: { openDraftId: draft.id } })}><span><strong>{draft.title || 'Untitled draft'}</strong><small>{draft.progress}% complete · Updated {new Date(draft.updated_at).toLocaleDateString()}</small></span><ArrowUpRight size={16} /></button>)}</div> : <div className="empty-state dashboard-empty"><PenLine size={20} /><div><strong>No drafts yet.</strong><p>Open the studio to turn your next idea into an article.</p></div><Link to="/studio" className="text-link">Create a draft <ArrowUpRight size={14} /></Link></div>}</div>}
     <div className="dashboard-section recommendations-section">
       <div className="section-heading"><div><span className="eyebrow">{recommendations?.reason || 'For you'}</span><h2>{recommendations?.headline || 'Recommended reading'}</h2></div><Link to="/articles" className="text-link">Explore library <ArrowUpRight size={15} /></Link></div>
       {recommendations?.results?.length

@@ -39,3 +39,4 @@
 .collection-delete{position:absolute;top:8px;right:8px;width:28px;height:28px;border:0;border-radius:8px;background:#f7f1ef;color:#a45a50;cursor:pointer}
 .collection-detail{margin-top:18px}
 @media(max-width:780px){.collection-create-form{grid-template-columns:1fr}.collection-grid{grid-template-columns:1fr}}
+.draft-dashboard-list{display:grid;gap:8px}.draft-dashboard-item{display:flex;align-items:center;justify-content:space-between;gap:15px;width:100%;padding:15px 17px;border:1px solid #dcebed;border-radius:12px;background:#fbfefe;color:inherit;text-align:left;cursor:pointer}.draft-dashboard-item:hover{border-color:#9bcfd9;background:#f2fbfc}.draft-dashboard-item span{display:grid;gap:5px;min-width:0}.draft-dashboard-item strong{overflow:hidden;color:var(--ink);font-size:14px;text-overflow:ellipsis;white-space:nowrap}.draft-dashboard-item small{color:#8aa1aa;font-size:11px}.draft-dashboard-item>svg{flex:none;color:#3f9bb0}
