@@ -9,7 +9,7 @@ import { validateFiles } from '../utils/fileValidation'
 import '../styles/dashboard.css'
 
 export default function DashboardPage() {
-  const { user, loading } = useAuth()
+  const { user, loading, refreshProfile } = useAuth()
   const navigate = useNavigate()
   const [saved, setSaved] = useState([]); const [history, setHistory] = useState([]); const [stats, setStats] = useState(null)
   const [drafts, setDrafts] = useState([])
@@ -135,8 +135,8 @@ export default function DashboardPage() {
       setBusy(false)
     }
   }
-  const uploadProfileImage = async (event) => { const file = event.target.files?.[0]; if (!file) return; const validationError = validateFiles([file], ['image/jpeg', 'image/png', 'image/webp']); if (validationError) { setError(validationError); emitAlert(validationError); event.target.value = ''; return } setBusy(true); setError(''); try { await mediaAPI.uploadProfileImage(file); setMessage('Your profile image has been updated.'); emitAlert('Your profile image has been updated.', 'success') } catch (err) { setError(getApiError(err)) } finally { setBusy(false) } }
-  const removeProfileImage = async () => { setBusy(true); setError(''); try { await mediaAPI.removeProfileImage(); setMessage('Your profile image has been removed.'); emitAlert('Your profile image has been removed.', 'success') } catch (err) { setError(getApiError(err)) } finally { setBusy(false) } }
+  const uploadProfileImage = async (event) => { const file = event.target.files?.[0]; if (!file) return; const validationError = validateFiles([file], ['image/jpeg', 'image/png', 'image/webp']); if (validationError) { setError(validationError); emitAlert(validationError); event.target.value = ''; return } setBusy(true); setError(''); try { await mediaAPI.uploadProfileImage(file); await refreshProfile(); setMessage('Your profile image has been updated.'); emitAlert('Your profile image has been updated.', 'success') } catch (err) { setError(getApiError(err)) } finally { setBusy(false) } }
+  const removeProfileImage = async () => { setBusy(true); setError(''); try { await mediaAPI.removeProfileImage(); await refreshProfile(); setMessage('Your profile image has been removed.'); emitAlert('Your profile image has been removed.', 'success') } catch (err) { setError(getApiError(err)) } finally { setBusy(false) } }
   if (loading) return <section className="page-section"><LoadingState label="Preparing your dashboard" /></section>
   if (!user) return <section className="page-section welcome-panel"><span className="eyebrow">Your personal space</span><h1>Your IN4 dashboard</h1><p>Log in to save articles, track your reading, and connect with trusted experts.</p><Link to="/login" className="button">Log in to continue</Link></section>
   const savedCount = stats?.saved_count ?? saved.length

@@ -4,6 +4,7 @@ import { Link, NavLink, Outlet } from 'react-router-dom'
 import { communityAPI } from '../api/client'
 import { useAuth } from '../context/auth-context'
 import DevelopmentNotice from './DevelopmentNotice'
+import ExpertAvatar from './ExpertAvatar'
 
 function NavigationLink({ to, icon: Icon, children, end, onNavigate, className = '', badge = 0 }) {
   return <NavLink
@@ -138,7 +139,7 @@ export default function Layout() {
           <div className="header-context"><span className="status-dot" />A calmer way to find what matters</div>
           <div className="header-actions">
             {user
-              ? <Link to="/dashboard" className="profile-chip"><span>{(user.first_name || user.email || 'U').slice(0, 1).toUpperCase()}</span><small>{user.first_name || 'My account'}</small></Link>
+              ? <Link to="/dashboard" className="profile-chip"><ExpertAvatar name={user.first_name || user.email || 'User'} image={user.profile_image} className="profile-chip-avatar" /><small>{user.first_name || 'My account'}</small></Link>
               : <><Link to="/login" className="button button-ghost">Sign in</Link><Link to="/register" className="button">Get started</Link></>}
           </div>
         </header>
