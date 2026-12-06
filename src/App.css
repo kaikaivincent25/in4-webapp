@@ -307,7 +307,7 @@ button,a,input,textarea,select{outline-offset:3px}
   --sidebar-width:254px;
   --page-gutter:clamp(20px,4vw,48px);
   --font-body:Aptos,"Segoe UI",Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
-  --font-display:Georgia,"Times New Roman",serif;
+  --font-display:"Times New Roman",Times,serif;
   font-family:var(--font-body);
   color:var(--ink);
   background:var(--canvas);
